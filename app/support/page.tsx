@@ -129,10 +129,10 @@ export default function SupportPage() {
                 for help with the Craving Crush app
               </li>
               <li>
-                <Link className={LINK} href="/careshift/support">
-                  CareShift support
+                <Link className={LINK} href="/helperboard/support">
+                  HelperBoard support
                 </Link>{" "}
-                for help with the CareShift app
+                for help with the HelperBoard app
               </li>
             </LegalList>
           </LegalSection>

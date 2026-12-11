@@ -3,27 +3,27 @@ import type { ReactNode } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { LegalHeader, LegalP, LegalSection } from "@/components/legal";
-import { CareShiftRelatedLinks } from "@/components/careshift/RelatedLinks";
+import { HelperBoardRelatedLinks } from "@/components/helperboard/RelatedLinks";
 import {
-  CARESHIFT_EMAIL,
-  CARESHIFT_POLICY_DATE,
-  CARESHIFT_POLICY_VERSION,
+  HELPERBOARD_EMAIL,
+  HELPERBOARD_POLICY_DATE,
+  HELPERBOARD_POLICY_VERSION,
   TERMS_PAGE,
   TERMS_SECTIONS,
-} from "@/lib/careshift";
+} from "@/lib/helperboard";
 
 const LINK = "text-indigo-300 hover:text-indigo-200 underline underline-offset-2";
 const DESCRIPTION =
-  "The Terms of Service for CareShift by J & H Technology LLC: the same Terms you agree to in the app, version 2026-12-08.";
+  "The Terms of Service for HelperBoard by J & H Technology LLC: the same Terms you agree to in the app, version 2026-12-08.";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | CareShift | J&H Technology",
+  title: "Terms of Service | HelperBoard | J&H Technology",
   description: DESCRIPTION,
-  alternates: { canonical: "https://www.jandhtechnology.com/careshift/terms" },
+  alternates: { canonical: "https://www.jandhtechnology.com/helperboard/terms" },
   openGraph: {
-    title: "Terms of Service | CareShift | J&H Technology",
+    title: "Terms of Service | HelperBoard | J&H Technology",
     description: DESCRIPTION,
-    url: "https://www.jandhtechnology.com/careshift/terms",
+    url: "https://www.jandhtechnology.com/helperboard/terms",
     siteName: "J&H Technology",
     type: "article",
   },
@@ -45,7 +45,7 @@ function withPrivacyLink(text: string) {
   return (
     <>
       {text.slice(0, at)}
-      <a className={LINK} href="/careshift/privacy">
+      <a className={LINK} href="/helperboard/privacy">
         {phrase}
       </a>
       {text.slice(at + phrase.length)}
@@ -53,18 +53,18 @@ function withPrivacyLink(text: string) {
   );
 }
 
-export default function CareShiftTermsPage() {
+export default function HelperBoardTermsPage() {
   return (
     <>
       <Navbar />
       <main id="main" tabIndex={-1} className="min-h-screen pt-32 pb-24 px-6">
         <article className="max-w-3xl mx-auto">
           <LegalHeader
-            eyebrow="CareShift"
-            title="CareShift Terms of Service"
-            lastUpdated={CARESHIFT_POLICY_DATE}
-            effectiveDate={CARESHIFT_POLICY_DATE}
-            version={CARESHIFT_POLICY_VERSION}
+            eyebrow="HelperBoard"
+            title="HelperBoard Terms of Service"
+            lastUpdated={HELPERBOARD_POLICY_DATE}
+            effectiveDate={HELPERBOARD_POLICY_DATE}
+            version={HELPERBOARD_POLICY_VERSION}
           />
 
           <div className="space-y-5">
@@ -93,12 +93,12 @@ export default function CareShiftTermsPage() {
           <Section title={TERMS_PAGE.contactTitle}>
             <LegalP>{TERMS_PAGE.contact}</LegalP>
             <LegalP>
-              <a className={LINK} href={`mailto:${CARESHIFT_EMAIL}`}>
-                {CARESHIFT_EMAIL}
+              <a className={LINK} href={`mailto:${HELPERBOARD_EMAIL}`}>
+                {HELPERBOARD_EMAIL}
               </a>
             </LegalP>
           </Section>
-          <CareShiftRelatedLinks current="/careshift/terms" />
+          <HelperBoardRelatedLinks current="/helperboard/terms" />
         </article>
       </main>
       <Footer />
