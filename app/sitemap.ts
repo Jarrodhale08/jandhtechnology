@@ -26,6 +26,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/craving-crush/support",
     "/craving-crush/delete-account",
     "/repairradar/delete-account",
+    "/careshift/privacy",
+    "/careshift/terms",
+    "/careshift/support",
+    "/careshift/delete-account",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: revised,
