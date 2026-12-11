@@ -2,32 +2,32 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { LegalHeader, LegalSection, LegalSubSection, LegalList, LegalP } from "@/components/legal";
-import { CareShiftRelatedLinks } from "@/components/careshift/RelatedLinks";
+import { HelperBoardRelatedLinks } from "@/components/helperboard/RelatedLinks";
 import {
-  CARESHIFT_EMAIL,
-  CARESHIFT_EMAIL_DELETION_DAYS,
-  CARESHIFT_POLICY_VERSION,
-  CARESHIFT_PRIVACY_DATE,
+  HELPERBOARD_EMAIL,
+  HELPERBOARD_EMAIL_DELETION_DAYS,
+  HELPERBOARD_POLICY_VERSION,
+  HELPERBOARD_PRIVACY_DATE,
   DELETE_ACCOUNT_LOSES,
   NOT_A_COVERED_ENTITY,
   PRIVACY_DATA_TYPES,
   PRIVACY_NEVER_SELLS,
   PRIVACY_STORES_SUBTITLE,
   SIGN_UP_CONSENT,
-} from "@/lib/careshift";
+} from "@/lib/helperboard";
 
 const LINK = "text-indigo-300 hover:text-indigo-200 underline underline-offset-2";
 const DESCRIPTION =
-  "How CareShift handles your data: your account, consent records and push token, scrubbed crash reports, the service providers we use, and how to delete your account.";
+  "How HelperBoard handles your data: your account, consent records and push token, scrubbed crash reports, the service providers we use, and how to delete your account.";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | CareShift | J&H Technology",
+  title: "Privacy Policy | HelperBoard | J&H Technology",
   description: DESCRIPTION,
-  alternates: { canonical: "https://www.jandhtechnology.com/careshift/privacy" },
+  alternates: { canonical: "https://www.jandhtechnology.com/helperboard/privacy" },
   openGraph: {
-    title: "Privacy Policy | CareShift | J&H Technology",
+    title: "Privacy Policy | HelperBoard | J&H Technology",
     description: DESCRIPTION,
-    url: "https://www.jandhtechnology.com/careshift/privacy",
+    url: "https://www.jandhtechnology.com/helperboard/privacy",
     siteName: "J&H Technology",
     type: "article",
   },
@@ -36,22 +36,22 @@ export const metadata: Metadata = {
 const STORED = Object.fromEntries(PRIVACY_DATA_TYPES.map((d) => [d.title, d.description]));
 const stored = (title: (typeof PRIVACY_DATA_TYPES)[number]["title"]) => STORED[title];
 
-export default function CareShiftPrivacyPage() {
+export default function HelperBoardPrivacyPage() {
   return (
     <>
       <Navbar />
       <main id="main" tabIndex={-1} className="min-h-screen pt-32 pb-24 px-6">
         <article className="max-w-3xl mx-auto">
           <LegalHeader
-            eyebrow="CareShift"
-            title="CareShift Privacy Policy"
-            lastUpdated={CARESHIFT_PRIVACY_DATE}
-            effectiveDate={CARESHIFT_PRIVACY_DATE}
+            eyebrow="HelperBoard"
+            title="HelperBoard Privacy Policy"
+            lastUpdated={HELPERBOARD_PRIVACY_DATE}
+            effectiveDate={HELPERBOARD_PRIVACY_DATE}
           />
 
           <LegalSection id="summary" number="1" title="Summary">
             <LegalP>
-              CareShift, by J &amp; H Technology LLC, helps families and caregivers look after a loved
+              HelperBoard, by J &amp; H Technology LLC, helps families and caregivers look after a loved
               one together. {PRIVACY_STORES_SUBTITLE} is your account, the consents you give, and this
               device&rsquo;s notification details. {PRIVACY_NEVER_SELLS} The app has no ads, no
               analytics and no tracking. It checks for app updates when it opens, and it sends crash
@@ -83,8 +83,8 @@ export default function CareShiftPrivacyPage() {
               <LegalP>
                 Each consent record holds which agreement it is, which version, a fingerprint of the
                 exact wording you were shown, the app version, whether you agreed, and when. Records
-                can&rsquo;t be changed afterwards. When you sign up, CareShift asks you to confirm this
-                (version {CARESHIFT_POLICY_VERSION}):
+                can&rsquo;t be changed afterwards. When you sign up, HelperBoard asks you to confirm this
+                (version {HELPERBOARD_POLICY_VERSION}):
               </LegalP>
               <blockquote className="border-l-2 border-indigo-400/60 pl-4 text-white leading-relaxed">
                 {SIGN_UP_CONSENT}
@@ -95,7 +95,7 @@ export default function CareShiftPrivacyPage() {
               <LegalP>
                 If you allow notifications, the app saves this phone&rsquo;s push notification token
                 with your account. A random install secret kept on the phone ties the token to this
-                device, so CareShift alerts reach only that phone. The token is removed when you sign
+                device, so HelperBoard alerts reach only that phone. The token is removed when you sign
                 out or delete your account.
               </LegalP>
             </LegalSubSection>
@@ -172,7 +172,7 @@ export default function CareShiftPrivacyPage() {
 
           <LegalSection id="health-information" number="6" title="Health information">
             <LegalP>
-              This version of CareShift does not ask for health information. If that changes, we will
+              This version of HelperBoard does not ask for health information. If that changes, we will
               publish a Consumer Health Data Privacy Policy first, and the app will ask you to agree to
               it. {NOT_A_COVERED_ENTITY}
             </LegalP>
@@ -189,21 +189,21 @@ export default function CareShiftPrivacyPage() {
               ))}
             </LegalList>
             <LegalP>
-              Your push token goes with your account, and if you signed in with Apple, CareShift&rsquo;s
-              access to your Apple sign-in is revoked. If the app cannot reach CareShift, nothing is
+              Your push token goes with your account, and if you signed in with Apple, HelperBoard&rsquo;s
+              access to your Apple sign-in is revoked. If the app cannot reach HelperBoard, nothing is
               deleted and you can try again.
             </LegalP>
             <LegalP>
               Without the app, email{" "}
-              <a className={LINK} href={`mailto:${CARESHIFT_EMAIL}`}>
-                {CARESHIFT_EMAIL}
+              <a className={LINK} href={`mailto:${HELPERBOARD_EMAIL}`}>
+                {HELPERBOARD_EMAIL}
               </a>{" "}
               from the email address on your account. We complete the request within{" "}
-              {CARESHIFT_EMAIL_DELETION_DAYS} days and confirm by email. Crash reports carry no account
+              {HELPERBOARD_EMAIL_DELETION_DAYS} days and confirm by email. Crash reports carry no account
               details, so they cannot be looked up or removed individually; they are deleted at the end
               of the Sentry retention period. More detail is on the{" "}
-              <a className={LINK} href="/careshift/delete-account">
-                delete your CareShift account
+              <a className={LINK} href="/helperboard/delete-account">
+                delete your HelperBoard account
               </a>{" "}
               page.
             </LegalP>
@@ -211,20 +211,20 @@ export default function CareShiftPrivacyPage() {
 
           <LegalSection id="children" number="8" title="Children">
             <LegalP>
-              CareShift is for adults 18 or older, and sign-up asks you to confirm you&rsquo;re 18 or
+              HelperBoard is for adults 18 or older, and sign-up asks you to confirm you&rsquo;re 18 or
               older. We do not knowingly collect personal information from anyone under 18. If you
               believe someone under 18 has given us personal information, please contact us at{" "}
-              {CARESHIFT_EMAIL} and we will delete it.
+              {HELPERBOARD_EMAIL} and we will delete it.
             </LegalP>
           </LegalSection>
 
           <LegalSection id="changes" number="9" title="Changes">
             <LegalP>
-              If we change how CareShift handles data, we will update this page and its Last Updated
+              If we change how HelperBoard handles data, we will update this page and its Last Updated
               date before the change takes effect. When a new version of the Terms of Service or
               Privacy Policy needs your agreement, the app asks you to agree to it. Read the{" "}
-              <a className={LINK} href="/careshift/terms">
-                CareShift Terms of Service
+              <a className={LINK} href="/helperboard/terms">
+                HelperBoard Terms of Service
               </a>
               .
             </LegalP>
@@ -233,12 +233,12 @@ export default function CareShiftPrivacyPage() {
           <LegalSection id="contact" number="10" title="Contact">
             <LegalP>
               Questions about this policy:{" "}
-              <a className={LINK} href={`mailto:${CARESHIFT_EMAIL}`}>
-                {CARESHIFT_EMAIL}
+              <a className={LINK} href={`mailto:${HELPERBOARD_EMAIL}`}>
+                {HELPERBOARD_EMAIL}
               </a>
             </LegalP>
           </LegalSection>
-          <CareShiftRelatedLinks current="/careshift/privacy" />
+          <HelperBoardRelatedLinks current="/helperboard/privacy" />
         </article>
       </main>
       <Footer />

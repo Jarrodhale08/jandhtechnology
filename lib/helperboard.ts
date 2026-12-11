@@ -1,16 +1,17 @@
-// CareShift's legal and account text, copied word for word from the app
+// HelperBoard's legal and account text, copied word for word from the app
 // (github.com/Jarrodhale08/elder-care: app/settings/terms.tsx,
 // app/settings/privacy.tsx, src/legal/consentTexts.ts, src/utils/deleteAccount.ts).
+// The app was renamed from CareShift; its link scheme is still careshift://.
 // The app picks one store by platform; the web names both. Change the app
-// first; tests/careshift.test.ts fails when this text drifts from it.
+// first; tests/helperboard.test.ts fails when this text drifts from it.
 
-export const CARESHIFT_POLICY_VERSION = "2026-12-08";
-export const CARESHIFT_POLICY_DATE = "December 8, 2026";
-export const CARESHIFT_PRIVACY_DATE = "December 11, 2026";
-export const CARESHIFT_EMAIL_DELETION_DAYS = 30;
-export const CARESHIFT_EMAIL = "jarrod@jandhtechnology.com";
-export const CARESHIFT_APP_URL = "careshift://";
-export const CARESHIFT_DEVELOPER = "J & H Technology LLC";
+export const HELPERBOARD_POLICY_VERSION = "2026-12-08";
+export const HELPERBOARD_POLICY_DATE = "December 8, 2026";
+export const HELPERBOARD_PRIVACY_DATE = "December 11, 2026";
+export const HELPERBOARD_EMAIL_DELETION_DAYS = 30;
+export const HELPERBOARD_EMAIL = "jarrod@jandhtechnology.com";
+export const HELPERBOARD_APP_URL = "careshift://";
+export const HELPERBOARD_DEVELOPER = "J & H Technology LLC";
 
 export const WEB_STORE_NAME = "the Apple App Store or the Google Play Store";
 export const WEB_STORE_ACCOUNT = "Apple ID or Google Play account";
@@ -19,7 +20,7 @@ const STORE_ACCOUNT = WEB_STORE_ACCOUNT;
 
 export const TERMS_PAGE = {
   intro:
-    'These Terms of Service ("Terms") govern your use of CareShift and all related services ("Apps") developed and published by J & H Technology LLC.',
+    'These Terms of Service ("Terms") govern your use of HelperBoard and all related services ("Apps") developed and published by J & H Technology LLC.',
   notice:
     "These Terms may be updated at any time without prior notice. Users should check this page regularly for updates. Continued use of our Apps after any changes constitutes acceptance of the updated Terms.",
   agreement:
@@ -98,7 +99,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
   {
     title: "11. User-Generated Content Policy",
     paragraphs: [
-      { text: "CareShift lets people in a care circle create and share content such as care notes, photos and messages (\"User Content\"). By posting User Content, you grant us a license to use, store, and display that content as necessary to provide the service." },
+      { text: "HelperBoard lets people in a care circle create and share content such as care notes, photos and messages (\"User Content\"). By posting User Content, you grant us a license to use, store, and display that content as necessary to provide the service." },
       { kind: "subheading", text: "Prohibited content" },
       { text: "You may not post content that is illegal, harmful, threatening, abusive, harassing, defamatory, pornographic, obscene, or otherwise objectionable. We reserve the right to remove any content that violates these Terms." },
       { kind: "subheading", text: "Reporting inappropriate content" },
@@ -108,14 +109,14 @@ export const TERMS_SECTIONS: TermsSection[] = [
   {
     title: "12. Age Requirement",
     paragraphs: [
-      { text: "CareShift is for adults 18 or older. We do not knowingly collect personal information from anyone under 18. If you believe someone under 18 has given us personal information, please contact us at jarrod@jandhtechnology.com and we will delete it." },
+      { text: "HelperBoard is for adults 18 or older. We do not knowingly collect personal information from anyone under 18. If you believe someone under 18 has given us personal information, please contact us at jarrod@jandhtechnology.com and we will delete it." },
     ],
   },
 ];
 
 export const SIGN_UP_CONSENT = "I agree to the Terms of Service and Privacy Policy, and I'm 18 or older.";
 
-export const PRIVACY_STORES_SUBTITLE = "The information CareShift collects and stores";
+export const PRIVACY_STORES_SUBTITLE = "The information HelperBoard collects and stores";
 
 export const PRIVACY_DATA_TYPES = [
   {
@@ -133,13 +134,13 @@ export const PRIVACY_DATA_TYPES = [
   },
 ] as const;
 
-export const PRIVACY_NEVER_SELLS = "CareShift never sells your information and never uses it for advertising.";
+export const PRIVACY_NEVER_SELLS = "HelperBoard never sells your information and never uses it for advertising.";
 
 export const DELETE_ACCOUNT_SUMMARY = "Your account, your profile and everything you uploaded.";
 
 export const DELETE_ACCOUNT_LOSES = [
   "your account and your profile",
-  "the consents you gave in CareShift",
+  "the consents you gave in HelperBoard",
   "photos and files you uploaded",
 ] as const;
 
@@ -147,4 +148,4 @@ export const DELETE_CONFIRM_WORD = "DELETE";
 
 // Copied word for word from the app's list of approved not-covered sentences; no other wording may name that law.
 export const NOT_A_COVERED_ENTITY =
-  "CareShift is not a HIPAA covered entity or business associate, and information you put in the app is not protected health information under HIPAA.";
+  "HelperBoard is not a HIPAA covered entity or business associate, and information you put in the app is not protected health information under HIPAA.";

@@ -31,11 +31,15 @@ const nextConfig: NextConfig = {
     return [
       { source: "/(.*)", headers: securityHeaders },
       // Confirmation emails can put auth tokens in this page's URL; no request it makes may carry them.
-      { source: "/careshift/confirmed", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
+      { source: "/helperboard/confirmed", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
     ];
   },
   async redirects() {
-    return [{ source: "/slang/for-parents", destination: "/slang/safety-guide", permanent: true }];
+    return [
+      { source: "/slang/for-parents", destination: "/slang/safety-guide", permanent: true },
+      // CareShift was renamed HelperBoard; installed builds and sent emails still link to the old pages.
+      { source: "/careshift/:path*", destination: "/helperboard/:path*", permanent: true },
+    ];
   },
   async rewrites() {
     return {
