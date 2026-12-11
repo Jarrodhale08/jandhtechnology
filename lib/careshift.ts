@@ -6,6 +6,8 @@
 
 export const CARESHIFT_POLICY_VERSION = "2026-12-08";
 export const CARESHIFT_POLICY_DATE = "December 8, 2026";
+export const CARESHIFT_PRIVACY_DATE = "December 11, 2026";
+export const CARESHIFT_EMAIL_DELETION_DAYS = 30;
 export const CARESHIFT_EMAIL = "jarrod@jandhtechnology.com";
 export const CARESHIFT_APP_URL = "careshift://";
 export const CARESHIFT_DEVELOPER = "J & H Technology LLC";
@@ -142,3 +144,7 @@ export const DELETE_ACCOUNT_LOSES = [
 ] as const;
 
 export const DELETE_CONFIRM_WORD = "DELETE";
+
+// Copied word for word from the app's list of approved not-covered sentences; no other wording may name that law.
+export const NOT_A_COVERED_ENTITY =
+  "CareShift is not a HIPAA covered entity or business associate, and information you put in the app is not protected health information under HIPAA.";

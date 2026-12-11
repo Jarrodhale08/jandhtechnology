@@ -3,8 +3,11 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import {
+  CARESHIFT_EMAIL_DELETION_DAYS,
   CARESHIFT_POLICY_VERSION,
+  CARESHIFT_PRIVACY_DATE,
   DELETE_ACCOUNT_LOSES,
+  NOT_A_COVERED_ENTITY,
   PRIVACY_DATA_TYPES,
   PRIVACY_NEVER_SELLS,
   SIGN_UP_CONSENT,
@@ -37,9 +40,36 @@ const PAGES = ["privacy", "terms", "support", "delete-account", "confirmed"].map
 
 test("the web policy is the app's version 2026-12-08", () => {
   assert.equal(CARESHIFT_POLICY_VERSION, "2026-12-08");
-  for (const page of ["app/careshift/privacy/page.tsx", "app/careshift/terms/page.tsx"]) {
-    assert.match(read(page), /version=\{CARESHIFT_POLICY_VERSION\}/, `${page} shows the policy version`);
+  assert.match(read("app/careshift/terms/page.tsx"), /version=\{CARESHIFT_POLICY_VERSION\}/, "Terms header shows the version");
+  assert.match(
+    read("app/careshift/privacy/page.tsx"),
+    /\(version \{CARESHIFT_POLICY_VERSION\}\):[\s\S]*\{SIGN_UP_CONSENT\}/,
+    "the privacy policy quotes the sign-up consent with its version",
+  );
+});
+
+test("the privacy policy is effective 2026-12-11 and email deletion takes at most 30 days on both pages", () => {
+  assert.equal(CARESHIFT_PRIVACY_DATE, "December 11, 2026");
+  assert.equal(CARESHIFT_EMAIL_DELETION_DAYS, 30);
+  for (const page of ["app/careshift/privacy/page.tsx", "app/careshift/delete-account/page.tsx"]) {
+    const src = read(page);
+    assert.match(src, /effectiveDate=\{CARESHIFT_PRIVACY_DATE\}/, page);
+    assert.match(src, /within\{" "\}\s*\{CARESHIFT_EMAIL_DELETION_DAYS\} days/, page);
   }
+});
+
+test("the privacy policy uses the app's own sentences and never claims HIPAA compliance", () => {
+  const src = read("app/careshift/privacy/page.tsx");
+  for (const title of ["Your Account", "Your Consents", "This Device"]) assert.match(src, new RegExp(`stored\\("${title}"\\)`));
+  assert.match(src, /\{PRIVACY_NEVER_SELLS\}/);
+  assert.match(src, /\{NOT_A_COVERED_ENTITY\}/);
+  assert.ok(APPROVED_HIPAA_SENTENCES.includes(NOT_A_COVERED_ENTITY));
+  assert.match(src, /DELETE_ACCOUNT_LOSES\.map/);
+  assert.doesNotMatch(src, /HIPAA[\s-]*(compliant|compliance|secure|certified|approved|ready|protected)/i);
+});
+
+test("CareShift pages show no app banner", () => {
+  assert.match(read("app/careshift/layout.tsx"), /"apple-itunes-app": \[\]/);
 });
 
 test("the sign-up consent is the exact text whose hash the app's server accepts", () => {
@@ -73,7 +103,7 @@ test("the privacy and delete-account lists match what the app stores and deletes
 });
 
 test("no CareShift page mentions HIPAA outside the approved not-covered sentences", () => {
-  for (const file of [...PAGES, "lib/careshift.ts", "components/careshift/RelatedLinks.tsx"]) {
+  for (const file of [...PAGES, "app/careshift/layout.tsx", "lib/careshift.ts", "components/careshift/RelatedLinks.tsx"]) {
     let rest = read(file);
     for (const sentence of APPROVED_HIPAA_SENTENCES) rest = rest.split(sentence).join("");
     assert.doesNotMatch(rest, /HIPAA/i, file);

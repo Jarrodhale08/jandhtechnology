@@ -61,20 +61,51 @@ test.describe("careshift pages", () => {
     }
   }
 
-  test("privacy and terms show the app's policy version 2026-12-08", async ({ page }) => {
-    for (const path of ["/careshift/privacy", "/careshift/terms"]) {
-      await page.goto(`${BASE}${path}`);
-      const header = page.getByRole("main").locator("header");
-      await expect(header).toContainText("Version: 2026-12-08");
-      await expect(header).toContainText("Effective Date: December 8, 2026");
-    }
+  test("terms show the app's policy version 2026-12-08", async ({ page }) => {
+    await page.goto(`${BASE}/careshift/terms`);
+    const header = page.getByRole("main").locator("header");
+    await expect(header).toContainText("Version: 2026-12-08");
+    await expect(header).toContainText("Effective Date: December 8, 2026");
     await expect(page.getByRole("heading", { level: 2, name: /^13\.\s*Contact Information$/ })).toBeVisible();
     await expect(page.getByRole("main")).toContainText(
       "Payments are processed through the Apple App Store or the Google Play Store.",
     );
+  });
+
+  test("privacy is the full policy, effective December 11, 2026, quoting the 2026-12-08 consent", async ({ page }) => {
     await page.goto(`${BASE}/careshift/privacy`);
-    await expect(page.getByRole("main")).toContainText("I agree to the Terms of Service and Privacy Policy, and I'm 18 or older.");
-    await expect(page.getByRole("main")).toContainText("CareShift never sells your information and never uses it for advertising.");
+    const main = page.getByRole("main");
+    await expect(main.locator("header")).toContainText("Effective Date: December 11, 2026");
+    const sections = [
+      "Summary",
+      "What we collect",
+      "Crash reports",
+      "Service providers",
+      "What we don't do",
+      "Health information",
+      "Deleting your data",
+      "Children",
+      "Changes",
+      "Contact",
+    ];
+    for (const [i, name] of sections.entries()) {
+      await expect(main.getByRole("heading", { level: 2, name: new RegExp(`^${i + 1}\\.\\s*${name}$`) })).toBeVisible();
+    }
+    await expect(main).toContainText("(version 2026-12-08)");
+    await expect(main).toContainText("I agree to the Terms of Service and Privacy Policy, and I'm 18 or older.");
+    await expect(main).toContainText("CareShift never sells your information and never uses it for advertising.");
+    await expect(main).toContainText("We complete the request within 30 days");
+    await expect(main).toContainText("welcome@jandhtechnology.com");
+    await expect(main).not.toContainText(/HIPAA[\s-]*(compliant|compliance|certified|secure)/i);
+  });
+
+  test("no CareShift page shows an app banner", async ({ page }) => {
+    for (const p of ALL) {
+      await page.goto(`${BASE}${p.path}`);
+      await expect(page.locator('meta[name="apple-itunes-app"]')).toHaveCount(0);
+    }
+    await page.goto(`${BASE}/coffee-tasting/privacy`);
+    await expect(page.locator('meta[name="apple-itunes-app"]')).toHaveCount(1);
   });
 
   test("delete-account gives the in-app steps, what is deleted, and the email route", async ({ page }) => {
@@ -90,6 +121,8 @@ test.describe("careshift pages", () => {
       "href",
       `mailto:${EMAIL}?subject=CareShift%20account%20deletion%20request`,
     );
+    await expect(main).toContainText("complete the request within 30 days");
+    await expect(main.locator("header")).toContainText("Effective Date: December 11, 2026");
   });
 
   test("the five pages link to each other", async ({ page }) => {

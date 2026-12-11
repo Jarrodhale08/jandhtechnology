@@ -6,7 +6,8 @@ import { CareShiftRelatedLinks } from "@/components/careshift/RelatedLinks";
 import {
   CARESHIFT_DEVELOPER,
   CARESHIFT_EMAIL,
-  CARESHIFT_POLICY_DATE,
+  CARESHIFT_EMAIL_DELETION_DAYS,
+  CARESHIFT_PRIVACY_DATE,
   DELETE_ACCOUNT_LOSES,
   DELETE_CONFIRM_WORD,
 } from "@/lib/careshift";
@@ -38,8 +39,8 @@ export default function CareShiftDeleteAccountPage() {
           <LegalHeader
             eyebrow="CareShift"
             title="Delete your CareShift account and data"
-            lastUpdated={CARESHIFT_POLICY_DATE}
-            effectiveDate={CARESHIFT_POLICY_DATE}
+            lastUpdated={CARESHIFT_PRIVACY_DATE}
+            effectiveDate={CARESHIFT_PRIVACY_DATE}
           />
 
           <LegalSection id="delete-in-app" number="1" title="Delete your account in the app">
@@ -58,8 +59,8 @@ export default function CareShiftDeleteAccountPage() {
               ))}
             </LegalList>
             <LegalP>
-              It cannot be undone. If the app cannot reach CareShift, your account and data are not
-              deleted, and you can try again.
+              Your account is deleted straight away, and this cannot be undone. If the app cannot reach
+              CareShift, your account and data are not deleted, and you can try again.
             </LegalP>
           </LegalSection>
 
@@ -70,7 +71,8 @@ export default function CareShiftDeleteAccountPage() {
                 {CARESHIFT_EMAIL}
               </a>{" "}
               from the email address you use to sign in to CareShift, with the subject &ldquo;{SUBJECT}
-              &rdquo;. We delete the same data as the app does and reply by email when it is done.
+              &rdquo;. We delete the same data as the app does, complete the request within{" "}
+              {CARESHIFT_EMAIL_DELETION_DAYS} days, and confirm by email.
             </LegalP>
           </LegalSection>
 
