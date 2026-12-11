@@ -4,14 +4,14 @@ import Footer from "@/components/Footer";
 import { LegalHeader, LegalSection, LegalList, LegalP } from "@/components/legal";
 import { CoffeeTastingRelatedLinks } from "@/components/coffee-tasting/RelatedLinks";
 
-const LAST_UPDATED = "October 18, 2026";
+const LAST_UPDATED = "December 11, 2026";
 const EFFECTIVE_DATE = "October 18, 2026";
 const LINK = "text-indigo-300 hover:text-indigo-200 underline underline-offset-2";
 
 const FLAVOR_ATTRIBUTION =
-  "Flavor vocabulary adapted from the Counter Culture Coffee Taster's Flavor Wheel © Counter Culture Coffee 2013. Changes: redrawn as lists and an interactive wheel, with new layout and colors.";
+  "Flavor vocabulary adapted from the Counter Culture Coffee Taster's Flavor Wheel © Counter Culture Coffee 2013. Changes: terms regrouped, reordered and recolored into our own Flavor Map, with additional terms added.";
 const CHARACTER_ATTRIBUTION =
-  "Character vocabulary adapted from the Coffee Character Wheel (AgriFutures Australia publication 23-227, 2023), developed by Southern Cross University with Processing Methods Bootcamp and the Australian coffee industry. Changes: redrawn as lists and an interactive wheel.";
+  "Character vocabulary adapted from the Coffee Character Wheel (AgriFutures Australia publication 23-227, 2023), developed by Southern Cross University with Processing Methods Bootcamp and the Australian coffee industry. Changes: terms rearranged as lists.";
 
 export const metadata: Metadata = {
   title: "Terms of Service | Coffee Tasting | J&H Technology",
@@ -74,15 +74,15 @@ export default function CoffeeTastingTermsPage() {
             </LegalP>
           </LegalSection>
 
-          <LegalSection id="coffee-wheels" number="3" title="Coffee wheels">
+          <LegalSection id="tasting-vocabulary" number="3" title="Tasting vocabulary">
             <LegalP>
-              The app&rsquo;s flavor and character vocabularies draw on published coffee wheels. We
-              credit them as follows.
+              The app&rsquo;s flavor and character vocabularies are adapted from published coffee
+              tasting references. We credit them as follows.
             </LegalP>
             <LegalP>{FLAVOR_ATTRIBUTION}</LegalP>
             <LegalP>{CHARACTER_ATTRIBUTION}</LegalP>
             <LegalP>
-              Those wheels remain the work of their owners. Coffee Tasting is not affiliated with
+              Those references remain the work of their owners. Coffee Tasting is not affiliated with
               or endorsed by Counter Culture Coffee, AgriFutures Australia, or Southern Cross
               University.
             </LegalP>
