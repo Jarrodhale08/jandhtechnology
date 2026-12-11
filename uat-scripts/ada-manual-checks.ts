@@ -15,6 +15,8 @@ const TEMPLATES: [string, string][] = [
   ["Coffee Tasting delete account", "/coffee-tasting/delete-account"],
   ["Craving Crush privacy", "/craving-crush/privacy"],
   ["Craving Crush delete account", "/craving-crush/delete-account"],
+  ["CareShift terms", "/careshift/terms"],
+  ["CareShift confirmed", "/careshift/confirmed"],
   ["Accessibility statement", "/accessibility"],
   ["Slang index", "/slang"],
   ["Term page", "/slang/rizz"],

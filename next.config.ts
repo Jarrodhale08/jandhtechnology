@@ -28,7 +28,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      // Confirmation emails can put auth tokens in this page's URL; no request it makes may carry them.
+      { source: "/careshift/confirmed", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
+    ];
   },
   async redirects() {
     return [{ source: "/slang/for-parents", destination: "/slang/safety-guide", permanent: true }];

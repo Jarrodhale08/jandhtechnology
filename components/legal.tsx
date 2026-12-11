@@ -68,11 +68,13 @@ export function LegalHeader({
   title,
   lastUpdated,
   effectiveDate,
+  version,
 }: {
   eyebrow: string;
   title: string;
   lastUpdated: string;
   effectiveDate: string;
+  version?: string;
 }) {
   return (
     <header className="mb-12">
@@ -87,6 +89,12 @@ export function LegalHeader({
           <span className="text-[#8a8a94]">Effective Date:</span>{" "}
           <span className="text-[#c8c8d0]">{effectiveDate}</span>
         </span>
+        {version ? (
+          <span>
+            <span className="text-[#8a8a94]">Version:</span>{" "}
+            <span className="text-[#c8c8d0]">{version}</span>
+          </span>
+        ) : null}
       </div>
     </header>
   );
