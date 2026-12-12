@@ -209,12 +209,18 @@ export default function HelperBoardPrivacyPage() {
             </LegalP>
           </LegalSection>
 
-          <LegalSection id="children" number="8" title="Children">
+          <LegalSection id="children" number="8" title="Children and Teens">
             <LegalP>
-              HelperBoard is for adults 18 or older, and sign-up asks you to confirm you&rsquo;re 18 or
-              older. We do not knowingly collect personal information from anyone under 18. If you
-              believe someone under 18 has given us personal information, please contact us at{" "}
-              {HELPERBOARD_EMAIL} and we will delete it.
+              HelperBoard is for anyone 13 or older, in any role. Nobody under 13 may use HelperBoard,
+              and we do not knowingly collect personal information from children under 13. If we learn
+              that a child under 13 has signed up, we delete their account. If you believe a child under
+              13 has given us personal information, please contact us at {HELPERBOARD_EMAIL}.
+            </LegalP>
+            <LegalP>
+              Teens aged 13 to 17 may use HelperBoard with a parent or guardian&rsquo;s agreement, which
+              sign-up asks them to confirm. A teen&rsquo;s information is treated exactly like everyone
+              else&rsquo;s: it is used only to run HelperBoard, and it is never sold and never used for
+              advertising. {NOT_A_COVERED_ENTITY}
             </LegalP>
           </LegalSection>
 
