@@ -13,7 +13,6 @@ import {
   SIGN_UP_CONSENT,
   TERMS_PAGE,
   TERMS_SECTIONS,
-  WEB_FAMILY_CONTROLS,
   WEB_STORE_ACCOUNT,
   WEB_STORE_NAME,
 } from "../lib/helperboard";
@@ -22,14 +21,13 @@ const sha256 = (text: string) => createHash("sha256").update(text, "utf8").diges
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
 // Pinned from the HelperBoard app at C1 policy version 2026-12-12 (anyone 13 or
-// older; under-18s with a parent or guardian's agreement). The consent hash is
+// older, in any role). The consent hash is
 // the one the app's migration 20261212000050 seeds in policy_versions (the
 // server refuses any other); the Terms hash is JSON.stringify(SECTIONS) of
 // app/settings/terms.tsx with its iOS store wording. A new app policy version
 // means updating both.
-const APP_SIGN_UP_CONSENT_SHA256 = "776643eb581b19f1593424dcdc3a8eccb0465b6677d4f51be45e8ace342e8de2";
-const APP_TERMS_SECTIONS_SHA256 = "4f33ed02dccc453f4379727bcf0cf299d2a0bf176ff349a96db80154b14cca38";
-const APP_IOS_FAMILY_CONTROLS = "Apple's Family Sharing controls, such as Ask to Buy";
+const APP_SIGN_UP_CONSENT_SHA256 = "58a8cc2b996180ccd64163501b8588ba71367d46a1cbcb78f07445a3506089b3";
+const APP_TERMS_SECTIONS_SHA256 = "0fd112115f156a64cbd458897d70d752142c7acceee0690736f20c2e26e6ad89";
 
 // The only sentences that may mention HIPAA (the app's src/legal/approvedHipaaSentences.ts).
 const APPROVED_HIPAA_SENTENCES = [
@@ -86,8 +84,7 @@ test("the Terms sections are the app's, word for word, apart from naming both st
     paragraphs: s.paragraphs.map((p) => ({
       ...p,
       text: p.text.replace(WEB_STORE_NAME, "the Apple App Store")
-        .replace(WEB_STORE_ACCOUNT, "Apple ID")
-        .replace(WEB_FAMILY_CONTROLS, APP_IOS_FAMILY_CONTROLS),
+        .replace(WEB_STORE_ACCOUNT, "Apple ID"),
     })),
   }));
   assert.equal(sha256(JSON.stringify(asApp)), APP_TERMS_SECTIONS_SHA256);
@@ -135,26 +132,24 @@ test("the old CareShift URLs redirect permanently to the HelperBoard pages", () 
   );
 });
 
-test("HelperBoard is for anyone 13 or older, with a parent or guardian under 18 (owner decision 2026-12-12)", () => {
+test("HelperBoard is for anyone 13 or older, in any role (owner decision 2026-12-12)", () => {
   assert.equal(
     SIGN_UP_CONSENT,
-    "I agree to the Terms of Service and Privacy Policy. I'm 13 or older, and if I'm under 18, my parent or guardian agrees too.",
+    "I agree to the Terms of Service and Privacy Policy, and I'm 13 or older.",
   );
   const privacy = read("app/helperboard/privacy/page.tsx").replace(/\s+/g, " ");
-  assert.match(privacy, /title="Children and Teens"/);
+  assert.match(privacy, /title="Children"/);
   assert.match(privacy, /Nobody under 13 may use HelperBoard/);
   assert.match(privacy, /If we learn that a child under 13 has signed up, we delete their account/);
-  assert.match(privacy, /treated exactly like everyone else&rsquo;s[\s\S]*never sold and never used for advertising/);
+  assert.match(privacy, /Nobody&rsquo;s information is ever sold or used for advertising/);
   assert.match(privacy, /\{NOT_A_COVERED_ENTITY\}/);
   const age = TERMS_SECTIONS.find((s) => s.title.startsWith("12."));
   const text = age?.paragraphs.map((p) => p.text).join(" ") ?? "";
   assert.match(text, /You must be 13 or older to use HelperBoard, in any role/);
-  assert.match(text, /accepts responsibility for your use of the Apps/);
-  assert.match(text, /Ask to Buy[\s\S]*purchase approvals/);
 });
 
-test("no HelperBoard page says the app is for adults or people 18 or older", () => {
-  const adultsOnly = /\b18\s+(years\s+(of\s+age\s+)?)?(or|and)\s+(older|over|up)\b|\b18\s*\+|at least 18|over 18|adults?\s+(only|18)|for adults/i;
+test("no HelperBoard page says 18 or older, under 18, or asks for a parent or guardian", () => {
+  const adultsOnly = /\b18\s+(years\s+(of\s+age\s+)?)?(or|and)\s+(older|over|up)\b|\b18\s*\+|at least 18|over 18|adults?\s+(only|18)|for adults|under\s+18|\bguardians?\b/i;
   for (const file of [...PAGES, "app/helperboard/layout.tsx", "lib/helperboard.ts", "components/helperboard/RelatedLinks.tsx"]) {
     assert.doesNotMatch(read(file), adultsOnly, file);
   }
