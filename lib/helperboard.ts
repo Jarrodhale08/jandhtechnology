@@ -15,11 +15,8 @@ export const HELPERBOARD_DEVELOPER = "J & H Technology LLC";
 
 export const WEB_STORE_NAME = "the Apple App Store or the Google Play Store";
 export const WEB_STORE_ACCOUNT = "Apple ID or Google Play account";
-export const WEB_FAMILY_CONTROLS =
-  "Apple's Family Sharing controls, such as Ask to Buy, or Google Play's parental controls, such as purchase approvals in Google Family Link";
 const STORE_NAME = WEB_STORE_NAME;
 const STORE_ACCOUNT = WEB_STORE_ACCOUNT;
-const FAMILY_CONTROLS = WEB_FAMILY_CONTROLS;
 
 export const TERMS_PAGE = {
   intro:
@@ -38,7 +35,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
   {
     title: "1. Acceptance of Terms",
     paragraphs: [
-      { text: "By accessing or using our Apps, you confirm that you are 13 or older and will comply with these Terms and all applicable laws. If you are under 18, you also confirm that your parent or legal guardian has agreed to these Terms (see section 12)." },
+      { text: "By accessing or using our Apps, you confirm that you are 13 or older and will comply with these Terms and all applicable laws." },
     ],
   },
   {
@@ -110,19 +107,14 @@ export const TERMS_SECTIONS: TermsSection[] = [
     ],
   },
   {
-    title: "12. Age Requirement and Users Under 18",
+    title: "12. Age Requirement",
     paragraphs: [
       { text: "You must be 13 or older to use HelperBoard, in any role, including as a Care Lead. Nobody under 13 may create an account, and we do not knowingly collect personal information from children under 13. If we learn that a child under 13 has created an account, we will delete it. If you believe a child under 13 has given us personal information, please contact us at jarrod@jandhtechnology.com." },
-      { kind: "subheading", text: "Users aged 13 to 17" },
-      { text: "If you are under 18, you may use HelperBoard only if your parent or legal guardian agrees to these Terms. By agreeing, your parent or guardian accepts these Terms on your behalf and accepts responsibility for your use of the Apps, including the care shifts you take and the content you post." },
-      { kind: "subheading", text: "Purchases by users under 18" },
-      { text: `Purchases in the Apps are made only through ${STORE_NAME}. If you are under 18, they are subject to ${FAMILY_CONTROLS}, which your parent or guardian manages for your ${STORE_ACCOUNT}.` },
     ],
   },
 ];
 
-export const SIGN_UP_CONSENT =
-  "I agree to the Terms of Service and Privacy Policy. I'm 13 or older, and if I'm under 18, my parent or guardian agrees too.";
+export const SIGN_UP_CONSENT = "I agree to the Terms of Service and Privacy Policy, and I'm 13 or older.";
 
 export const PRIVACY_STORES_SUBTITLE = "The information HelperBoard collects and stores";
 
@@ -134,7 +126,7 @@ export const PRIVACY_DATA_TYPES = [
   {
     title: "Your Consents",
     description:
-      "Each time you agree to the Terms and Privacy Policy and confirm you're 13 or older (with a parent or guardian's agreement if you're under 18): which version you agreed to, when, and the app version you used",
+      "Each time you agree to the Terms and Privacy Policy and confirm you're 13 or older: which version you agreed to, when, and the app version you used",
   },
   {
     title: "This Device",
