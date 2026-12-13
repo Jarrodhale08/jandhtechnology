@@ -33,7 +33,7 @@ const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.ur
 // means updating both. The Terms hash is from elder-care PR #46 (Plan 9, section
 // 13 "Payments in the App", December 13, 2026); the consent is unchanged.
 const APP_SIGN_UP_CONSENT_SHA256 = "58a8cc2b996180ccd64163501b8588ba71367d46a1cbcb78f07445a3506089b3";
-const APP_TERMS_SECTIONS_SHA256 = "e2ca8052603348674e8b24c150953e99ac799bbd4cc4d0325e055e991c600e41";
+const APP_TERMS_SECTIONS_SHA256 = "7e33130858df67a7b4829add801e5c88eedf678754cbb3240c8620615da89de8";
 
 // The only sentences that may mention HIPAA (the app's src/legal/approvedHipaaSentences.ts).
 const APPROVED_HIPAA_SENTENCES = [
@@ -107,10 +107,13 @@ test("the Terms say Stripe processes card payments, the fees, and that disputes 
   assert.match(text, /Card payments are processed by Stripe, Inc\. \("Stripe"\), not by HelperBoard\./);
   assert.match(text, /J & H Technology LLC is not a party to it, and is not a payment processor, employer or agency\./);
   assert.match(text, /HelperBoard keeps 0\.75%, and Stripe's actual processing fees for that payment are also taken\. Both come out of the caregiver's share/);
-  assert.match(text, /When a payment is refunded, HelperBoard gives back its 0\.75% on the refunded amount; Stripe doesn't return its processing fee, so that stays with the caregiver\./);
+  assert.match(text, /When a payment is refunded, HelperBoard gives back its 0\.75% on the refunded amount and the rest comes back from the caregiver's share of that payment; Stripe doesn't return its processing fee on a refund, so that stays with the caregiver\./);
   assert.doesNotMatch(text, /2\.9% \+ 30¢/, "no fixed Stripe rate in the Terms");
   assert.match(text, /Refunds and disputes \(chargebacks\) are handled through Stripe under its rules\./);
-  assert.match(text, /the payment, Stripe's processing fee and Stripe's dispute fee are taken back from the caregiver's payouts/);
+  assert.match(text, /If a dispute is lost, the disputed amount comes back from the caregiver's share, and Stripe's processing fee and dispute fee are the caregiver's too\./);
+  assert.match(text, /recovered from the caregiver's future Stripe payouts once HelperBoard turns that on; until then HelperBoard records it/);
+  assert.match(text, /Paying outside the app is possible at any time except while a card payment for that invoice is in progress/);
+  assert.doesNotMatch(text, /always possible/);
   assert.equal(HELPERBOARD_TERMS_DATE, "December 13, 2026");
   assert.match(read("app/helperboard/terms/page.tsx"), /lastUpdated=\{HELPERBOARD_TERMS_DATE\}/);
 });
