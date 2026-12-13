@@ -14,7 +14,7 @@ import {
 
 const LINK = "text-indigo-300 hover:text-indigo-200 underline underline-offset-2";
 const DESCRIPTION =
-  "The Terms of Service for HelperBoard by J & H Technology LLC: the same Terms you agree to in the app, version 2026-12-08.";
+  "The Terms of Service for HelperBoard by J & H Technology LLC: the same Terms you agree to in the app, version 2026-12-15.";
 
 export const metadata: Metadata = {
   title: "Terms of Service | HelperBoard | J&H Technology",
