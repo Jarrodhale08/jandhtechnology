@@ -1,5 +1,14 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Checks (the same commands CI runs on every PR)
+
+```bash
+npm ci
+npm run typecheck              # next typegen && tsc --noEmit; plain tsc fails in a fresh clone without the route types
+npx eslint . --max-warnings 0
+npm test
+```
+
 ## Getting Started
 
 First, run the development server:
