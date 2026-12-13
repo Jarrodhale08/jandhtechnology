@@ -9,6 +9,7 @@ import {
   HELPERBOARD_POLICY_VERSION,
   HELPERBOARD_PRIVACY_DATE,
   DELETE_ACCOUNT_LOSES,
+  HELD_PHOTO_EXCEPTION,
   NOT_A_COVERED_ENTITY,
   PRIVACY_DATA_TYPES,
   PRIVACY_NEVER_SELLS,
@@ -172,9 +173,13 @@ export default function HelperBoardPrivacyPage() {
 
           <LegalSection id="health-information" number="6" title="Health information">
             <LegalP>
-              This version of HelperBoard does not ask for health information. If that changes, we will
-              publish a Consumer Health Data Privacy Policy first, and the app will ask you to agree to
-              it. {NOT_A_COVERED_ENTITY}
+              HelperBoard can hold health information when a care circle uses it, such as medications,
+              sleep or vitals that the Care Lead turns on. How we collect, use, share and delete it is set
+              out in the{" "}
+              <a className={LINK} href="/helperboard/health-privacy">
+                HelperBoard Consumer Health Data Privacy Policy
+              </a>
+              . {NOT_A_COVERED_ENTITY}
             </LegalP>
           </LegalSection>
 
@@ -188,6 +193,7 @@ export default function HelperBoardPrivacyPage() {
                 <li key={item}>{item}</li>
               ))}
             </LegalList>
+            <LegalP>{HELD_PHOTO_EXCEPTION}</LegalP>
             <LegalP>
               Your push token goes with your account, and if you signed in with Apple, HelperBoard&rsquo;s
               access to your Apple sign-in is revoked. If the app cannot reach HelperBoard, nothing is

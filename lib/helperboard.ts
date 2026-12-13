@@ -146,6 +146,9 @@ export const DELETE_ACCOUNT_LOSES = [
   "photos and files you uploaded",
 ] as const;
 
+export const HELD_PHOTO_EXCEPTION =
+  "The one exception is a photo that matched a known illegal image when it was checked: the law requires us to keep it, out of everyone's view, as evidence for the period the law sets, and then it is deleted.";
+
 export const DELETE_CONFIRM_WORD = "DELETE";
 
 // Copied word for word from the app's list of approved not-covered sentences; no other wording may name that law.

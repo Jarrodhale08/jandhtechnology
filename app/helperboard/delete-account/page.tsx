@@ -9,6 +9,7 @@ import {
   HELPERBOARD_EMAIL_DELETION_DAYS,
   HELPERBOARD_PRIVACY_DATE,
   DELETE_ACCOUNT_LOSES,
+  HELD_PHOTO_EXCEPTION,
   DELETE_CONFIRM_WORD,
 } from "@/lib/helperboard";
 
@@ -58,6 +59,7 @@ export default function HelperBoardDeleteAccountPage() {
                 <li key={item}>{item}</li>
               ))}
             </LegalList>
+            <LegalP>{HELD_PHOTO_EXCEPTION}</LegalP>
             <LegalP>
               Your account is deleted straight away, and this cannot be undone. If the app cannot reach
               HelperBoard, your account and data are not deleted, and you can try again.

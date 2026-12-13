@@ -10,6 +10,7 @@ import {
   HELPERBOARD_POLICY_VERSION,
   HELPERBOARD_PRIVACY_DATE,
   DELETE_ACCOUNT_LOSES,
+  HELD_PHOTO_EXCEPTION,
   NOT_A_COVERED_ENTITY,
   PRIVACY_DATA_TYPES,
   PRIVACY_NEVER_SELLS,
@@ -203,4 +204,21 @@ test("the health policy uses only the approved HIPAA sentences and never claims 
 
 test("every HelperBoard page links to the consumer health data policy", () => {
   assert.match(read("components/helperboard/RelatedLinks.tsx"), /href: "\/helperboard\/health-privacy", label: "Consumer Health Data Privacy Policy"/);
+});
+
+test("every page that says uploaded photos are deleted names the held-photo exception", () => {
+  assert.equal(
+    HELD_PHOTO_EXCEPTION,
+    "The one exception is a photo that matched a known illegal image when it was checked: the law requires us to keep it, out of everyone's view, as evidence for the period the law sets, and then it is deleted.",
+  );
+  for (const page of ["privacy", "delete-account", "health-privacy"]) {
+    assert.match(read(`app/helperboard/${page}/page.tsx`), /\{HELD_PHOTO_EXCEPTION\}/, page);
+  }
+});
+
+test("the privacy policy says HelperBoard can hold health information and links the health policy", () => {
+  const privacy = read("app/helperboard/privacy/page.tsx").replace(/\s+/g, " ");
+  assert.match(privacy, /HelperBoard can hold health information when a care circle uses it/);
+  assert.match(privacy, /href="\/helperboard\/health-privacy"/);
+  assert.doesNotMatch(privacy, /does not ask for health information/);
 });

@@ -7,6 +7,7 @@ import {
   HELPERBOARD_EMAIL,
   HELPERBOARD_HEALTH_PRIVACY_DATE,
   HELPERBOARD_HEALTH_REQUEST_DAYS,
+  HELD_PHOTO_EXCEPTION,
   NOT_A_COVERED_ENTITY,
   NO_BUSINESS_ASSOCIATE_AGREEMENTS,
 } from "@/lib/helperboard";
@@ -200,8 +201,9 @@ export default function HelperBoardHealthPrivacyPage() {
 
           <LegalSection id="deletion-and-backups" number="10" title="Deletion and backups">
             <LegalP>
-              Deleted data is removed from the live database and storage, including photos. Backups
-              expire within our database provider&rsquo;s backup retention period.
+              Deleted data is removed from the live database and storage, including photos.{" "}
+              {HELD_PHOTO_EXCEPTION} Backups expire within our database provider&rsquo;s backup retention
+              period.
             </LegalP>
           </LegalSection>
 
