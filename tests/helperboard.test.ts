@@ -33,7 +33,7 @@ const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.ur
 // means updating both. The Terms hash is from elder-care PR #46 (Plan 9, section
 // 13 "Payments in the App", December 13, 2026); the consent is unchanged.
 const APP_SIGN_UP_CONSENT_SHA256 = "58a8cc2b996180ccd64163501b8588ba71367d46a1cbcb78f07445a3506089b3";
-const APP_TERMS_SECTIONS_SHA256 = "4a789797115766774141742947b742ef0e64e1c0436f715de0743cf40bd5a71b";
+const APP_TERMS_SECTIONS_SHA256 = "e2ca8052603348674e8b24c150953e99ac799bbd4cc4d0325e055e991c600e41";
 
 // The only sentences that may mention HIPAA (the app's src/legal/approvedHipaaSentences.ts).
 const APPROVED_HIPAA_SENTENCES = [
@@ -106,7 +106,8 @@ test("the Terms say Stripe processes card payments, the fees, and that disputes 
   const text = payments.paragraphs.map((p) => p.text).join("\n");
   assert.match(text, /Card payments are processed by Stripe, Inc\. \("Stripe"\), not by HelperBoard\./);
   assert.match(text, /J & H Technology LLC is not a party to it, and is not a payment processor, employer or agency\./);
-  assert.match(text, /HelperBoard keeps 0\.5%, and Stripe's actual processing fees for that payment are also taken\. Both come out of the caregiver's share/);
+  assert.match(text, /HelperBoard keeps 0\.75%, and Stripe's actual processing fees for that payment are also taken\. Both come out of the caregiver's share/);
+  assert.match(text, /When a payment is refunded, HelperBoard gives back its 0\.75% on the refunded amount; Stripe doesn't return its processing fee, so that stays with the caregiver\./);
   assert.doesNotMatch(text, /2\.9% \+ 30¢/, "no fixed Stripe rate in the Terms");
   assert.match(text, /Refunds and disputes \(chargebacks\) are handled through Stripe under its rules\./);
   assert.match(text, /the payment, Stripe's processing fee and Stripe's dispute fee are taken back from the caregiver's payouts/);
