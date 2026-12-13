@@ -4,6 +4,9 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import {
   HELPERBOARD_EMAIL_DELETION_DAYS,
+  HELPERBOARD_HEALTH_PRIVACY_DATE,
+  HELPERBOARD_HEALTH_REQUEST_DAYS,
+  NO_BUSINESS_ASSOCIATE_AGREEMENTS,
   HELPERBOARD_POLICY_VERSION,
   HELPERBOARD_PRIVACY_DATE,
   DELETE_ACCOUNT_LOSES,
@@ -38,7 +41,8 @@ const APPROVED_HIPAA_SENTENCES = [
   "Health care providers, health plans and their business associates must not use HelperBoard to create, receive, keep or send protected health information under HIPAA.",
 ];
 
-const PAGES = ["privacy", "terms", "support", "delete-account", "confirmed"].map((p) => `app/helperboard/${p}/page.tsx`);
+const HEALTH = "app/helperboard/health-privacy/page.tsx";
+const PAGES = ["privacy", "health-privacy", "terms", "support", "delete-account", "confirmed"].map((p) => `app/helperboard/${p}/page.tsx`);
 
 test("the web policy is the app's version 2026-12-12", () => {
   assert.equal(HELPERBOARD_POLICY_VERSION, "2026-12-12");
@@ -109,6 +113,8 @@ test("no HelperBoard page mentions HIPAA outside the approved not-covered senten
   for (const file of [...PAGES, "app/helperboard/layout.tsx", "lib/helperboard.ts", "components/helperboard/RelatedLinks.tsx"]) {
     let rest = read(file);
     for (const sentence of APPROVED_HIPAA_SENTENCES) rest = rest.split(sentence).join("");
+    // The health policy's section heading, named by the owner's spec for that page.
+    if (file === HEALTH) rest = rest.replace('<LegalSection id="hipaa" number="11" title="HIPAA">', "");
     assert.doesNotMatch(rest, /HIPAA/i, file);
   }
 });
@@ -119,7 +125,7 @@ test("the confirmed page is noindex, out of the sitemap, and never reads the URL
   assert.match(src, /href=\{HELPERBOARD_APP_URL\}/);
   assert.doesNotMatch(src, /searchParams|useSearchParams|params|location|hash|"use client"|<script/i);
   assert.doesNotMatch(read("app/sitemap.ts"), /helperboard\/confirmed/);
-  for (const p of ["privacy", "terms", "support", "delete-account"]) {
+  for (const p of ["privacy", "health-privacy", "terms", "support", "delete-account"]) {
     assert.match(read("app/sitemap.ts"), new RegExp(`"/helperboard/${p}"`));
   }
   assert.doesNotMatch(read("app/sitemap.ts"), /careshift/i);
@@ -153,4 +159,48 @@ test("no HelperBoard page says 18 or older, under 18, or asks for a parent or gu
   for (const file of [...PAGES, "app/helperboard/layout.tsx", "lib/helperboard.ts", "components/helperboard/RelatedLinks.tsx"]) {
     assert.doesNotMatch(read(file), adultsOnly, file);
   }
+});
+
+test("the consumer health data policy is effective 2026-12-12 with the owner's twelve sections", () => {
+  const src = read(HEALTH);
+  assert.equal(HELPERBOARD_HEALTH_PRIVACY_DATE, "December 12, 2026");
+  assert.match(src, /effectiveDate=\{HELPERBOARD_HEALTH_PRIVACY_DATE\}/);
+  const headings = [...src.matchAll(/<LegalSection id="[^"]+" number="(\d+)" title="([^"]+)">/g)].map((m) => `${m[1]}. ${m[2]}`);
+  assert.deepEqual(headings, [
+    "1. Who this covers",
+    "2. The health information we collect",
+    "3. Where it comes from",
+    "4. Why we use it",
+    "5. Who can see it",
+    "6. Who we share it with",
+    "7. Consent",
+    "8. Withdrawing consent",
+    "9. Your rights",
+    "10. Deletion and backups",
+    "11. HIPAA",
+    "12. Contact",
+  ]);
+  assert.equal(HELPERBOARD_HEALTH_REQUEST_DAYS, 45);
+  assert.match(src, /within\{" "\}\s*\{HELPERBOARD_HEALTH_REQUEST_DAYS\} days/);
+  assert.match(src, /href="\/helperboard\/privacy"/);
+  assert.match(src, /href="\/helperboard\/terms"/);
+});
+
+test("the health policy uses only the approved HIPAA sentences and never claims to be medical", () => {
+  const src = read(HEALTH);
+  assert.match(src, /\{NOT_A_COVERED_ENTITY\} \{NO_BUSINESS_ASSOCIATE_AGREEMENTS\}/);
+  assert.ok(APPROVED_HIPAA_SENTENCES.includes(NO_BUSINESS_ASSOCIATE_AGREEMENTS));
+  assert.doesNotMatch(src, /HIPAA[\s-]*(compliant|compliance|secure|certified|approved|ready|protected)/i);
+  const flat = src.replace(/\s+/g, " ");
+  assert.match(flat, /HelperBoard is not a medical device and doesn&rsquo;t give medical advice\. In an emergency, call 911\./);
+  assert.equal(flat.match(/medical device/g)?.length, 1);
+  assert.doesNotMatch(flat, /\b(patients?|clients?|parents?|guardians?)\b/i);
+  assert.doesNotMatch(flat, /\b(1[0-24-9]|[2-9]\d)\s+or\s+(older|younger|over|under)\b|under\s+\d+/i);
+  for (const s of flat.match(/[^.]*\b(sold|sell|ads|advertising)\b[^.]*\./gi) ?? []) {
+    assert.match(s, /\b(never|no)\b/i, s);
+  }
+});
+
+test("every HelperBoard page links to the consumer health data policy", () => {
+  assert.match(read("components/helperboard/RelatedLinks.tsx"), /href: "\/helperboard\/health-privacy", label: "Consumer Health Data Privacy Policy"/);
 });

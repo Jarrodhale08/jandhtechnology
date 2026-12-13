@@ -27,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/craving-crush/delete-account",
     "/repairradar/delete-account",
     "/helperboard/privacy",
+    "/helperboard/health-privacy",
     "/helperboard/terms",
     "/helperboard/support",
     "/helperboard/delete-account",

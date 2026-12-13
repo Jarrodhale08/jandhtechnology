@@ -8,6 +8,8 @@
 export const HELPERBOARD_POLICY_VERSION = "2026-12-12";
 export const HELPERBOARD_POLICY_DATE = "December 12, 2026";
 export const HELPERBOARD_PRIVACY_DATE = "December 12, 2026";
+export const HELPERBOARD_HEALTH_PRIVACY_DATE = "December 12, 2026";
+export const HELPERBOARD_HEALTH_REQUEST_DAYS = 45;
 export const HELPERBOARD_EMAIL_DELETION_DAYS = 30;
 export const HELPERBOARD_EMAIL = "jarrod@jandhtechnology.com";
 export const HELPERBOARD_APP_URL = "careshift://";
@@ -149,3 +151,5 @@ export const DELETE_CONFIRM_WORD = "DELETE";
 // Copied word for word from the app's list of approved not-covered sentences; no other wording may name that law.
 export const NOT_A_COVERED_ENTITY =
   "HelperBoard is not a HIPAA covered entity or business associate, and information you put in the app is not protected health information under HIPAA.";
+
+export const NO_BUSINESS_ASSOCIATE_AGREEMENTS = "We don't sign Business Associate Agreements.";

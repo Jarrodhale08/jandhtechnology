@@ -1,5 +1,6 @@
 const PAGES = [
   { href: "/helperboard/privacy", label: "Privacy Policy" },
+  { href: "/helperboard/health-privacy", label: "Consumer Health Data Privacy Policy" },
   { href: "/helperboard/terms", label: "Terms of Service" },
   { href: "/helperboard/support", label: "Support" },
   { href: "/helperboard/delete-account", label: "Delete Account" },
