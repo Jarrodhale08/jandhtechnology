@@ -122,9 +122,9 @@ export const TERMS_SECTIONS: TermsSection[] = [
       { text: 'Caregivers can choose to be paid for their invoices by card in the app. Card payments are processed by Stripe, Inc. ("Stripe"), not by HelperBoard. A caregiver who sets up payments in the app agrees to Stripe\'s Connected Account Agreement, and Stripe checks who they are before paying them out.' },
       { text: "A payment in the app is between the person paying and the caregiver. J & H Technology LLC is not a party to it, and is not a payment processor, employer or agency." },
       { kind: "subheading", text: "Fees" },
-      { text: "From each payment made in the app, HelperBoard keeps 0.5%, and Stripe's card processing fees (currently 2.9% + 30¢ for US cards) are also taken. Both come out of the caregiver's share, never on top of the invoice. The app shows the exact fees and the amount the caregiver receives before anyone pays or sets up payments." },
+      { text: "From each payment made in the app, HelperBoard keeps 0.5%, and Stripe's actual processing fees for that payment are also taken. Both come out of the caregiver's share, never on top of the invoice. Before anyone pays or sets up payments, the app shows the fees and the amount the caregiver receives for a US card; if Stripe charges more for a card (for example an international card or a currency conversion), the difference also comes out of the caregiver's share." },
       { kind: "subheading", text: "Refunds and disputes" },
-      { text: "Refunds and disputes (chargebacks) are handled through Stripe under its rules. If a dispute is lost, Stripe takes the payment back from the caregiver's payout. Paying outside the app is always possible; HelperBoard only records those payments." },
+      { text: "Refunds and disputes (chargebacks) are handled through Stripe under its rules. If a dispute is lost, the payment, Stripe's processing fee and Stripe's dispute fee are taken back from the caregiver's payouts. Paying outside the app is always possible; HelperBoard only records those payments." },
     ],
   },
 ];
