@@ -20,6 +20,12 @@ const LEGAL = [
     title: "Delete your account and data | HelperBoard | J&H Technology",
     h1: "Delete your HelperBoard account and data",
   },
+  {
+    path: "/helperboard/health-privacy",
+    slug: "health-privacy",
+    title: "Consumer Health Data Privacy Policy | HelperBoard | J&H Technology",
+    h1: "HelperBoard Consumer Health Data Privacy Policy",
+  },
 ];
 const CONFIRMED = { path: "/helperboard/confirmed", slug: "confirmed", title: "Email confirmed | HelperBoard | J&H Technology", h1: "Your email is confirmed" };
 const ALL = [...LEGAL, CONFIRMED];
@@ -41,7 +47,7 @@ test.describe("helperboard pages", () => {
       await expect(main.getByRole("link", { name: EMAIL }).first()).toHaveAttribute("href", new RegExp(`^mailto:${EMAIL}`));
       const nav = page.getByRole("navigation", { name: "HelperBoard pages" });
       await expect(nav.locator('[aria-current="page"]')).toHaveAttribute("href", p.path);
-      await expect(nav.getByRole("link")).toHaveCount(4);
+      await expect(nav.getByRole("link")).toHaveCount(5);
     });
   }
 
@@ -133,10 +139,11 @@ test.describe("helperboard pages", () => {
     for (const [label, path, h1] of [
       ["Delete Account", "/helperboard/delete-account", LEGAL[3].h1],
       ["Privacy Policy", "/helperboard/privacy", LEGAL[0].h1],
+      ["Consumer Health Data Privacy Policy", "/helperboard/health-privacy", LEGAL[4].h1],
       ["Terms of Service", "/helperboard/terms", LEGAL[1].h1],
       ["Support", "/helperboard/support", LEGAL[2].h1],
     ]) {
-      await nav().getByRole("link", { name: label }).click();
+      await nav().getByRole("link", { name: label, exact: true }).click();
       await expect(page).toHaveURL(new RegExp(`${path}$`));
       await expect(page.locator("h1")).toHaveText(h1);
     }
