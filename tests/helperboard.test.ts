@@ -9,6 +9,7 @@ import {
   NO_BUSINESS_ASSOCIATE_AGREEMENTS,
   HELPERBOARD_POLICY_VERSION,
   HELPERBOARD_PRIVACY_DATE,
+  HELPERBOARD_TERMS_DATE,
   DELETE_ACCOUNT_LOSES,
   HELD_PHOTO_EXCEPTION,
   NOT_A_COVERED_ENTITY,
@@ -29,9 +30,10 @@ const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.ur
 // the one the app's migration 20261212000050 seeds in policy_versions (the
 // server refuses any other); the Terms hash is JSON.stringify(SECTIONS) of
 // app/settings/terms.tsx with its iOS store wording. A new app policy version
-// means updating both.
+// means updating both. The Terms hash is from elder-care PR #46 (Plan 9, section
+// 13 "Payments in the App", December 13, 2026); the consent is unchanged.
 const APP_SIGN_UP_CONSENT_SHA256 = "58a8cc2b996180ccd64163501b8588ba71367d46a1cbcb78f07445a3506089b3";
-const APP_TERMS_SECTIONS_SHA256 = "0fd112115f156a64cbd458897d70d752142c7acceee0690736f20c2e26e6ad89";
+const APP_TERMS_SECTIONS_SHA256 = "b40e4b5f025f223b75bfd144bb405c7cec2a3b7ff12855ac16fee0ffd5e0abf7";
 
 // The only sentences that may mention HIPAA (the app's src/legal/approvedHipaaSentences.ts).
 const APPROVED_HIPAA_SENTENCES = [
@@ -93,8 +95,21 @@ test("the Terms sections are the app's, word for word, apart from naming both st
     })),
   }));
   assert.equal(sha256(JSON.stringify(asApp)), APP_TERMS_SECTIONS_SHA256);
-  assert.equal(TERMS_SECTIONS.length, 12);
-  assert.equal(TERMS_PAGE.contactTitle, "13. Contact Information");
+  assert.equal(TERMS_SECTIONS.length, 13);
+  assert.equal(TERMS_PAGE.contactTitle, "14. Contact Information");
+});
+
+// Needs the lawyer review before HelperBoard's first public release.
+test("the Terms say Stripe processes card payments, the fees, and that disputes go through Stripe", () => {
+  const payments = TERMS_SECTIONS.find((s) => s.title === "13. Payments in the App");
+  assert.ok(payments, "section 13 exists");
+  const text = payments.paragraphs.map((p) => p.text).join("\n");
+  assert.match(text, /Card payments are processed by Stripe, Inc\. \("Stripe"\), not by HelperBoard\./);
+  assert.match(text, /J & H Technology LLC is not a party to it, and is not a payment processor, employer or agency\./);
+  assert.match(text, /HelperBoard keeps 0\.5%, and Stripe's card processing fees \(currently 2\.9% \+ 30¢ for US cards\) are also taken\. Both come out of the caregiver's share/);
+  assert.match(text, /Refunds and disputes \(chargebacks\) are handled through Stripe under its rules\./);
+  assert.equal(HELPERBOARD_TERMS_DATE, "December 13, 2026");
+  assert.match(read("app/helperboard/terms/page.tsx"), /lastUpdated=\{HELPERBOARD_TERMS_DATE\}/);
 });
 
 test("the privacy and delete-account lists match what the app stores and deletes", () => {

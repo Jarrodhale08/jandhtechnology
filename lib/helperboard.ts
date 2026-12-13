@@ -7,6 +7,8 @@
 
 export const HELPERBOARD_POLICY_VERSION = "2026-12-12";
 export const HELPERBOARD_POLICY_DATE = "December 12, 2026";
+// The Terms changed on their own for payments in the app (Stripe); the consent version did not.
+export const HELPERBOARD_TERMS_DATE = "December 13, 2026";
 export const HELPERBOARD_PRIVACY_DATE = "December 12, 2026";
 export const HELPERBOARD_HEALTH_PRIVACY_DATE = "December 12, 2026";
 export const HELPERBOARD_HEALTH_REQUEST_DAYS = 45;
@@ -27,7 +29,7 @@ export const TERMS_PAGE = {
     "These Terms may be updated at any time without prior notice. Users should check this page regularly for updates. Continued use of our Apps after any changes constitutes acceptance of the updated Terms.",
   agreement:
     "BY DOWNLOADING, INSTALLING, OR USING ANY OF OUR APPS, YOU AGREE TO BE BOUND BY THESE TERMS. IF YOU DO NOT AGREE TO THESE TERMS, DO NOT USE OUR APPS.",
-  contactTitle: "13. Contact Information",
+  contactTitle: "14. Contact Information",
   contact: "For questions about these Terms, to report inappropriate content, or for support:",
 } as const;
 
@@ -112,6 +114,17 @@ export const TERMS_SECTIONS: TermsSection[] = [
     title: "12. Age Requirement",
     paragraphs: [
       { text: "You must be 13 or older to use HelperBoard, in any role, including as a Care Lead. Nobody under 13 may create an account, and we do not knowingly collect personal information from children under 13. If we learn that a child under 13 has created an account, we will delete it. If you believe a child under 13 has given us personal information, please contact us at jarrod@jandhtechnology.com." },
+    ],
+  },
+  {
+    title: "13. Payments in the App",
+    paragraphs: [
+      { text: 'Caregivers can choose to be paid for their invoices by card in the app. Card payments are processed by Stripe, Inc. ("Stripe"), not by HelperBoard. A caregiver who sets up payments in the app agrees to Stripe\'s Connected Account Agreement, and Stripe checks who they are before paying them out.' },
+      { text: "A payment in the app is between the person paying and the caregiver. J & H Technology LLC is not a party to it, and is not a payment processor, employer or agency." },
+      { kind: "subheading", text: "Fees" },
+      { text: "From each payment made in the app, HelperBoard keeps 0.5%, and Stripe's card processing fees (currently 2.9% + 30¢ for US cards) are also taken. Both come out of the caregiver's share, never on top of the invoice. The app shows the exact fees and the amount the caregiver receives before anyone pays or sets up payments." },
+      { kind: "subheading", text: "Refunds and disputes" },
+      { text: "Refunds and disputes (chargebacks) are handled through Stripe under its rules. If a dispute is lost, Stripe takes the payment back from the caregiver's payout. Paying outside the app is always possible; HelperBoard only records those payments." },
     ],
   },
 ];

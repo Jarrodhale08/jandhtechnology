@@ -6,7 +6,7 @@ import { LegalHeader, LegalP, LegalSection } from "@/components/legal";
 import { HelperBoardRelatedLinks } from "@/components/helperboard/RelatedLinks";
 import {
   HELPERBOARD_EMAIL,
-  HELPERBOARD_POLICY_DATE,
+  HELPERBOARD_TERMS_DATE,
   HELPERBOARD_POLICY_VERSION,
   TERMS_PAGE,
   TERMS_SECTIONS,
@@ -62,8 +62,8 @@ export default function HelperBoardTermsPage() {
           <LegalHeader
             eyebrow="HelperBoard"
             title="HelperBoard Terms of Service"
-            lastUpdated={HELPERBOARD_POLICY_DATE}
-            effectiveDate={HELPERBOARD_POLICY_DATE}
+            lastUpdated={HELPERBOARD_TERMS_DATE}
+            effectiveDate={HELPERBOARD_TERMS_DATE}
             version={HELPERBOARD_POLICY_VERSION}
           />
 
