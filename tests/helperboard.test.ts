@@ -4,6 +4,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import {
   HELPERBOARD_EMAIL_DELETION_DAYS,
+  REPORT_HOW,
+  REPORT_PROMISE,
   HELPERBOARD_HEALTH_PRIVACY_DATE,
   HELPERBOARD_HEALTH_REQUEST_DAYS,
   NO_BUSINESS_ASSOCIATE_AGREEMENTS,
@@ -24,14 +26,17 @@ import {
 const sha256 = (text: string) => createHash("sha256").update(text, "utf8").digest("hex");
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
-// Pinned from the HelperBoard app at C1 policy version 2026-12-12 (anyone 13 or
-// older, in any role). The consent hash is
-// the one the app's migration 20261212000050 seeds in policy_versions (the
-// server refuses any other); the Terms hash is JSON.stringify(SECTIONS) of
-// app/settings/terms.tsx with its iOS store wording. A new app policy version
+// Pinned from the HelperBoard app at policy version 2026-12-15 (the 1.0 Terms and
+// Privacy Policy; the C1 wording, for anyone 13 or older, is unchanged). The
+// consent hash is the one the app's migrations 20261212000050 and 20261215000300
+// seed in policy_versions (the server refuses any other); the Terms hash is
+// JSON.stringify(termsSections(...)) of src/legal/termsOfService.ts with its iOS
+// store wording. A new app policy version
 // means updating both.
 const APP_SIGN_UP_CONSENT_SHA256 = "58a8cc2b996180ccd64163501b8588ba71367d46a1cbcb78f07445a3506089b3";
-const APP_TERMS_SECTIONS_SHA256 = "0fd112115f156a64cbd458897d70d752142c7acceee0690736f20c2e26e6ad89";
+const APP_TERMS_SECTIONS_SHA256 = "e6c436e9bfda5deafc2a583f548734b17002231da08e374d095df02b66de335d";
+// The app's src/legal/privacyPolicy.ts PRIVACY_POLICY_SHA256: JSON.stringify(PRIVACY_SECTIONS).
+const APP_PRIVACY_SHA256 = "0256f5dfdf0e6dd56913409daca318acd5b2e5e3341c4ff5ab23f8704fbca94f";
 
 // The only sentences that may mention HIPAA (the app's src/legal/approvedHipaaSentences.ts).
 const APPROVED_HIPAA_SENTENCES = [
@@ -45,8 +50,8 @@ const APPROVED_HIPAA_SENTENCES = [
 const HEALTH = "app/helperboard/health-privacy/page.tsx";
 const PAGES = ["privacy", "health-privacy", "terms", "support", "delete-account", "confirmed"].map((p) => `app/helperboard/${p}/page.tsx`);
 
-test("the web policy is the app's version 2026-12-12", () => {
-  assert.equal(HELPERBOARD_POLICY_VERSION, "2026-12-12");
+test("the web policy is the app's version 2026-12-15", () => {
+  assert.equal(HELPERBOARD_POLICY_VERSION, "2026-12-15");
   assert.match(read("app/helperboard/terms/page.tsx"), /version=\{HELPERBOARD_POLICY_VERSION\}/, "Terms header shows the version");
   assert.match(
     read("app/helperboard/privacy/page.tsx"),
@@ -55,8 +60,8 @@ test("the web policy is the app's version 2026-12-12", () => {
   );
 });
 
-test("the privacy policy is effective 2026-12-12 and email deletion takes at most 30 days on both pages", () => {
-  assert.equal(HELPERBOARD_PRIVACY_DATE, "December 12, 2026");
+test("the privacy policy is effective 2026-12-15 and email deletion takes at most 30 days on both pages", () => {
+  assert.equal(HELPERBOARD_PRIVACY_DATE, "December 15, 2026");
   assert.equal(HELPERBOARD_EMAIL_DELETION_DAYS, 30);
   for (const page of ["app/helperboard/privacy/page.tsx", "app/helperboard/delete-account/page.tsx"]) {
     const src = read(page);
@@ -67,7 +72,7 @@ test("the privacy policy is effective 2026-12-12 and email deletion takes at mos
 
 test("the privacy policy uses the app's own sentences and never claims HIPAA compliance", () => {
   const src = read("app/helperboard/privacy/page.tsx");
-  for (const title of ["Your Account", "Your Consents", "This Device"]) assert.match(src, new RegExp(`stored\\("${title}"\\)`));
+  assert.match(src, /PRIVACY_DATA_TYPES\.map\(\(item, i\) =>/, "every shared section is shown");
   assert.match(src, /\{PRIVACY_NEVER_SELLS\}/);
   assert.match(src, /\{NOT_A_COVERED_ENTITY\}/);
   assert.ok(APPROVED_HIPAA_SENTENCES.includes(NOT_A_COVERED_ENTITY));
@@ -98,9 +103,26 @@ test("the Terms sections are the app's, word for word, apart from naming both st
 });
 
 test("the privacy and delete-account lists match what the app stores and deletes", () => {
+  assert.equal(sha256(JSON.stringify(PRIVACY_DATA_TYPES)), APP_PRIVACY_SHA256);
   assert.deepEqual(
     PRIVACY_DATA_TYPES.map((d) => d.title),
-    ["Your Account", "Your Consents", "This Device"],
+    [
+      "Your Account",
+      "Your Consents",
+      "This Device",
+      "Care Circles and Your Loved One",
+      "Schedule, Visits and Care Logs",
+      "Photos",
+      "Messages and Reports",
+      "Invoices and Payments",
+      "Premium Purchases",
+      "Health Trackers",
+      "Notifications",
+      "Crash Reports",
+      "Export and Deletion",
+      "How Long We Keep It",
+      "Service Providers",
+    ],
   );
   assert.equal(PRIVACY_NEVER_SELLS, "HelperBoard never sells your information and never uses it for advertising.");
   assert.deepEqual([...DELETE_ACCOUNT_LOSES], [
@@ -221,4 +243,56 @@ test("the privacy policy says HelperBoard can hold health information and links 
   assert.match(privacy, /HelperBoard can hold health information when a care circle uses it/);
   assert.match(privacy, /href="\/helperboard\/health-privacy"/);
   assert.doesNotMatch(privacy, /does not ask for health information/);
+});
+
+const section = (n: number) =>
+  (TERMS_SECTIONS.find((s) => s.title.startsWith(`${n}. `))?.paragraphs ?? []).map((p) => p.text).join(" ");
+
+test("the Terms have zero tolerance and a 24-hour review, never 48 hours or email-only reporting", () => {
+  const ugc = section(11);
+  assert.match(ugc, /zero tolerance for objectionable content and abusive users/);
+  assert.match(ugc, /We review every report within 24 hours/);
+  assert.match(ugc, /Tap Report on anything another person shares/);
+  for (const file of ["lib/helperboard.ts", "app/helperboard/support/page.tsx", "app/helperboard/terms/page.tsx"]) {
+    assert.doesNotMatch(read(file), /48 hours/, file);
+  }
+});
+
+test("the web Terms say Premium goes through the stores and care invoices can go through Stripe", () => {
+  const payments = section(3);
+  assert.doesNotMatch(payments, /^Payments are processed through/);
+  assert.match(payments, /Premium is paid through the Apple App Store or the Google Play Store/);
+  assert.match(payments, /Care invoices .* are never paid through the Apple App Store or the Google Play Store/);
+  assert.match(payments, /Families can always pay a caregiver outside the app/);
+  assert.match(payments, /Stripe, Inc\. \("Stripe"\) when in-app payment is available/);
+  assert.match(payments, /0\.75%/);
+});
+
+test("the support page says how to report and block on every surface, the 24-hour review, and how to reach us", () => {
+  const src = read("app/helperboard/support/page.tsx");
+  assert.match(src, /\{REPORT_HOW\}/);
+  assert.match(src, /\{REPORT_PROMISE\}/);
+  assert.match(src, /mailto:\$\{HELPERBOARD_EMAIL\}/);
+  for (const surface of ["messages", "photos", "care log entries", "incident reports", "the feed", "handover notes", "visit photos", "profiles"]) {
+    assert.ok(REPORT_HOW.includes(surface), surface);
+  }
+  assert.match(REPORT_HOW, /Tap Block/);
+  assert.match(REPORT_PROMISE, /within 24 hours/);
+  assert.match(REPORT_PROMISE, /zero tolerance/);
+});
+
+test("no HelperBoard page says families can pay in the app at launch", () => {
+  for (const file of [...PAGES, "lib/helperboard.ts"]) {
+    assert.doesNotMatch(read(file), /you can pay (invoices )?in the app|pay by card in the app/i, file);
+  }
+});
+
+test("the privacy policy names every service provider, Stripe and PhotoDNA included", () => {
+  const providers = PRIVACY_DATA_TYPES.find((d) => d.title === "Service Providers")?.description ?? "";
+  for (const name of ["Supabase", "Stripe", "Microsoft PhotoDNA", "Expo", "Apple and Google", "Sentry", "Microsoft Graph"]) {
+    assert.ok(providers.includes(name), name);
+  }
+  const src = read("app/helperboard/privacy/page.tsx");
+  assert.match(src, /Stripe/);
+  assert.match(src, /PhotoDNA/);
 });
