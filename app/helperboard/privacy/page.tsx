@@ -19,7 +19,7 @@ import {
 
 const LINK = "text-indigo-300 hover:text-indigo-200 underline underline-offset-2";
 const DESCRIPTION =
-  "How HelperBoard handles your data: your account, consent records and push token, scrubbed crash reports, the service providers we use, and how to delete your account.";
+  "How HelperBoard handles your data: care circles, the schedule, photos, messages and reports, invoices and payments, health trackers, push, export and deletion, how long we keep it, and the service providers we use.";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | HelperBoard | J&H Technology",
@@ -33,9 +33,6 @@ export const metadata: Metadata = {
     type: "article",
   },
 };
-
-const STORED = Object.fromEntries(PRIVACY_DATA_TYPES.map((d) => [d.title, d.description]));
-const stored = (title: (typeof PRIVACY_DATA_TYPES)[number]["title"]) => STORED[title];
 
 export default function HelperBoardPrivacyPage() {
   return (
@@ -53,17 +50,21 @@ export default function HelperBoardPrivacyPage() {
           <LegalSection id="summary" number="1" title="Summary">
             <LegalP>
               HelperBoard, by J &amp; H Technology LLC, helps families and caregivers look after a loved
-              one together. {PRIVACY_STORES_SUBTITLE} is your account, the consents you give, and this
-              device&rsquo;s notification details. {PRIVACY_NEVER_SELLS} The app has no ads, no
-              analytics and no tracking. It checks for app updates when it opens, and it sends crash
-              reports with personal details removed. You can delete your account in the app at any
-              time.
+              one together. Section 2 lists everything HelperBoard collects and stores, word for word as
+              the app shows it under You &rarr; Privacy. {PRIVACY_NEVER_SELLS} The app has no ads, no
+              analytics and no tracking. You can export your information and delete your account in the
+              app at any time.
             </LegalP>
           </LegalSection>
 
-          <LegalSection id="what-we-collect" number="2" title="What we collect">
-            <LegalSubSection number="2.1" title="Your Account">
-              <LegalP>{stored("Your Account")}.</LegalP>
+          <LegalSection id="what-we-collect" number="2" title="What we collect and why">
+            <LegalP>{PRIVACY_STORES_SUBTITLE}:</LegalP>
+            {PRIVACY_DATA_TYPES.map((item, i) => (
+              <LegalSubSection key={item.title} number={`2.${i + 1}`} title={item.title}>
+                <LegalP>{item.description}</LegalP>
+              </LegalSubSection>
+            ))}
+            <LegalSubSection number={`2.${PRIVACY_DATA_TYPES.length + 1}`} title="More about your account">
               <LegalList>
                 <li>
                   Your display name is the name you enter at sign-up, or the name Apple or Google
@@ -79,8 +80,7 @@ export default function HelperBoardPrivacyPage() {
                 </li>
               </LegalList>
             </LegalSubSection>
-            <LegalSubSection number="2.2" title="Your Consents">
-              <LegalP>{stored("Your Consents")}.</LegalP>
+            <LegalSubSection number={`2.${PRIVACY_DATA_TYPES.length + 2}`} title="More about your consents">
               <LegalP>
                 Each consent record holds which agreement it is, which version, a fingerprint of the
                 exact wording you were shown, the app version, whether you agreed, and when. Records
@@ -91,8 +91,7 @@ export default function HelperBoardPrivacyPage() {
                 {SIGN_UP_CONSENT}
               </blockquote>
             </LegalSubSection>
-            <LegalSubSection number="2.3" title="This Device">
-              <LegalP>{stored("This Device")}.</LegalP>
+            <LegalSubSection number={`2.${PRIVACY_DATA_TYPES.length + 3}`} title="More about this device">
               <LegalP>
                 If you allow notifications, the app saves this phone&rsquo;s push notification token
                 with your account. A random install secret kept on the phone ties the token to this
@@ -100,13 +99,16 @@ export default function HelperBoardPrivacyPage() {
                 out or delete your account.
               </LegalP>
             </LegalSubSection>
-            <LegalSubSection number="2.4" title="App update checks">
+            <LegalSubSection number={`2.${PRIVACY_DATA_TYPES.length + 4}`} title="App update checks">
               <LegalP>
                 When the app opens, it checks Expo&rsquo;s update service (expo.dev) for app updates.
                 That request includes the app version, your platform (iOS or Android), and runtime and
                 update identifiers, and, as with any internet request, your IP address reaches
                 Expo&rsquo;s servers. It contains no account details.
               </LegalP>
+            </LegalSubSection>
+            <LegalSubSection number={`2.${PRIVACY_DATA_TYPES.length + 5}`} title="Photos that matched a known illegal image">
+              <LegalP>{HELD_PHOTO_EXCEPTION}</LegalP>
             </LegalSubSection>
           </LegalSection>
 
@@ -136,24 +138,40 @@ export default function HelperBoardPrivacyPage() {
           </LegalSection>
 
           <LegalSection id="service-providers" number="4" title="Service providers">
+            <LegalP>
+              They may use information only to provide their service to us. None of them receives health
+              information except Supabase, which stores everything in the app, and Microsoft PhotoDNA,
+              which receives each shared photo only to check it.
+            </LegalP>
             <LegalList>
               <li>
                 <strong className="text-white">Supabase</strong> hosts our database, sign-in and file
-                storage: your account, profile, consent records and push token.
+                storage: everything described in section 2.
+              </li>
+              <li>
+                <strong className="text-white">Stripe</strong> processes card payments for care invoices
+                when in-app payment is available. Stripe receives the payer&rsquo;s card details, the
+                amount and the invoice, and the caregiver&rsquo;s identity and bank details for payouts.
+                HelperBoard never sees or stores card numbers. Families can always pay outside the app.
+              </li>
+              <li>
+                <strong className="text-white">Microsoft PhotoDNA</strong> checks each shared photo
+                against known illegal images before anyone else can see it.
               </li>
               <li>
                 <strong className="text-white">Microsoft 365 (Microsoft Graph)</strong> sends account
                 emails, such as sign-up confirmation and password reset, from
-                welcome@jandhtechnology.com. Microsoft processes your email address and the message to
-                deliver it. We don&rsquo;t keep a copy in the sending mailbox.
+                welcome@jandhtechnology.com, and alerts us when someone reports content. Microsoft
+                processes your email address and the message to deliver it. Report alerts never contain
+                what was reported. We don&rsquo;t keep a copy in the sending mailbox.
               </li>
               <li>
-                <strong className="text-white">Expo</strong> provides app update checks and the push
-                notification token.
+                <strong className="text-white">Expo</strong> provides app update checks and routes push
+                notifications.
               </li>
               <li>
-                <strong className="text-white">Apple and Google push services</strong> deliver
-                notifications to your phone.
+                <strong className="text-white">Apple and Google</strong> provide sign-in, deliver push
+                notifications and take Premium payments.
               </li>
               <li>
                 <strong className="text-white">Sentry</strong> receives the scrubbed crash reports

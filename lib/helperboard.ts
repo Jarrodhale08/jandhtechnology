@@ -1,13 +1,14 @@
 // HelperBoard's legal and account text, copied word for word from the app
-// (github.com/Jarrodhale08/elder-care: app/settings/terms.tsx,
-// app/settings/privacy.tsx, src/legal/consentTexts.ts, src/utils/deleteAccount.ts).
+// (github.com/Jarrodhale08/elder-care:
+// src/legal/termsOfService.ts, src/legal/privacyPolicy.ts, src/legal/consentTexts.ts,
+// src/utils/deleteAccount.ts).
 // The app was renamed from CareShift; its link scheme is still careshift://.
 // The app picks one store by platform; the web names both. Change the app
 // first; tests/helperboard.test.ts fails when this text drifts from it.
 
-export const HELPERBOARD_POLICY_VERSION = "2026-12-12";
-export const HELPERBOARD_POLICY_DATE = "December 12, 2026";
-export const HELPERBOARD_PRIVACY_DATE = "December 12, 2026";
+export const HELPERBOARD_POLICY_VERSION = "2026-12-15";
+export const HELPERBOARD_POLICY_DATE = "December 15, 2026";
+export const HELPERBOARD_PRIVACY_DATE = "December 15, 2026";
 export const HELPERBOARD_HEALTH_PRIVACY_DATE = "December 12, 2026";
 export const HELPERBOARD_HEALTH_REQUEST_DAYS = 45;
 export const HELPERBOARD_EMAIL_DELETION_DAYS = 30;
@@ -49,11 +50,13 @@ export const TERMS_SECTIONS: TermsSection[] = [
   {
     title: "3. Subscriptions and Payments",
     paragraphs: [
-      { text: `Our Apps may offer both free and premium (paid) features. Premium subscriptions may be offered as monthly, annual, or lifetime plans. Payments are processed through ${STORE_NAME}. Subscription fees are charged in advance for each billing period.` },
+      { text: `Our Apps may offer both free and premium (paid) features. Premium subscriptions may be offered as monthly, annual, or lifetime plans. Premium is paid through ${STORE_NAME}, in the app. Subscription fees are charged in advance for each billing period.` },
       { kind: "subheading", text: "Free trials" },
       { text: "We may offer free trial periods for premium features. Trial length and terms will be specified at sign-up. If you don't cancel before the trial ends, you will be charged." },
       { kind: "subheading", text: "Auto-renewal" },
       { text: `Subscriptions automatically renew unless cancelled before the renewal date. You can cancel at any time through your ${STORE_ACCOUNT} settings.` },
+      { kind: "subheading", text: "Paying for care" },
+      { text: `Care invoices between a family and a caregiver are separate from Premium and are never paid through ${STORE_NAME}. Families pay caregivers outside the app, and HelperBoard only records those payments. HelperBoard is not a party to them, and is not a payment processor, employer or agency.` },
     ],
   },
   {
@@ -103,9 +106,10 @@ export const TERMS_SECTIONS: TermsSection[] = [
     paragraphs: [
       { text: "HelperBoard lets people in a care circle create and share content such as care notes, photos and messages (\"User Content\"). By posting User Content, you grant us a license to use, store, and display that content as necessary to provide the service." },
       { kind: "subheading", text: "Prohibited content" },
-      { text: "You may not post content that is illegal, harmful, threatening, abusive, harassing, defamatory, pornographic, obscene, or otherwise objectionable. We reserve the right to remove any content that violates these Terms." },
-      { kind: "subheading", text: "Reporting inappropriate content" },
-      { text: "If you encounter inappropriate content or behavior, please report it immediately by emailing jarrod@jandhtechnology.com with a description of the content and the user involved. We will review all reports within 48 hours." },
+      { text: "You may not post content that is illegal, harmful, threatening, abusive, harassing, defamatory, pornographic, obscene, or otherwise objectionable, and you may not abuse other people in HelperBoard. HelperBoard has zero tolerance for objectionable content and abusive users: when content breaks these Terms, we remove the content and remove the person who posted it from HelperBoard." },
+      { kind: "subheading", text: "Reporting and blocking" },
+      { text: "Tap Report on anything another person shares: messages, photos, care log entries, incident reports, items in the feed, handover notes, visit photos and profiles. Tap Block on a person's profile or in a chat to stop them contacting you. A report reaches us straight away, with a copy of what was reported." },
+      { text: "We review every report within 24 hours. You can also contact us through Help & Support in the app, or by emailing jarrod@jandhtechnology.com with a description of the content and the person involved." },
     ],
   },
   {
@@ -123,7 +127,8 @@ export const PRIVACY_STORES_SUBTITLE = "The information HelperBoard collects and
 export const PRIVACY_DATA_TYPES = [
   {
     title: "Your Account",
-    description: "Your name, your email, and how you sign in (email, Apple or Google)",
+    description:
+      "Your name, your email, and how you sign in (email, Apple or Google, or as a guest who joined with an invite code)",
   },
   {
     title: "Your Consents",
@@ -132,9 +137,76 @@ export const PRIVACY_DATA_TYPES = [
   },
   {
     title: "This Device",
-    description: "Your notification settings and this device's push notification token",
+    description:
+      "Your notification settings, this device's push notification token, and a random install code that ties the token to this device",
+  },
+  {
+    title: "Care Circles and Your Loved One",
+    description:
+      "The care circles you create or join, and each member's name and role. About your loved one, what the Care Lead enters: their name, their address, an \"about me\" note and household notes, and their emergency contacts' names and phone numbers. HelperBoard never records your location.",
+  },
+  {
+    title: "Schedule, Visits and Care Logs",
+    description:
+      "The schedule (shifts, appointments and who covers them), visits with their check-in and check-out times, routines and tasks, care log entries, incident reports and handover notes, as people in the circle write them.",
+  },
+  {
+    title: "Photos",
+    description:
+      "Photos you choose to share in a message, a care log or a visit. Each photo is checked on your device, then by Microsoft PhotoDNA against known illegal images, and it stays hidden from everyone until that check is done. A photo that matched a known illegal image is kept, out of everyone's view, as evidence for the period the law sets, and then deleted.",
+  },
+  {
+    title: "Messages and Reports",
+    description:
+      "Messages you send in a care circle, kept for the circle. If you report something, we keep the report and a copy of the reported content so we can review it, even if it is later edited or deleted; the reported content is kept for up to one year after a report is resolved, then deleted.",
+  },
+  {
+    title: "Invoices and Payments",
+    description:
+      "For paid caregivers: rates, hours, expenses and invoices, and the business name and payment instructions they add. Families can always pay outside the app. When in-app payment is available, card payments for care invoices are processed by Stripe: Stripe receives the payer's card details (HelperBoard never sees or stores them), the amount and the invoice, and the caregiver's identity and bank details, which Stripe checks before it pays them out. HelperBoard keeps 0.75% of each payment made in the app, and stores only each payment's amounts and status.",
+  },
+  {
+    title: "Premium Purchases",
+    description:
+      "If you buy HelperBoard Premium, Apple or Google takes the payment. We receive the product, the purchase ID and the renewal dates, to unlock Premium on your account, and never your card details.",
+  },
+  {
+    title: "Health Trackers",
+    description:
+      "If the Care Lead turns them on: medications and each dose recorded as given, skipped or refused; mood; sleep; vitals; conditions and care notes. HelperBoard stores and shows them exactly as entered and never interprets them. Our Consumer Health Data Privacy Policy explains how this information is handled.",
+  },
+  {
+    title: "Notifications",
+    description:
+      "Push notifications say only that something needs your attention, such as a new message or a schedule change. They never contain health details or message text.",
+  },
+  {
+    title: "Crash Reports",
+    description:
+      "If the app crashes, a report goes to Sentry with the error, the app and system version and the device model. It is scrubbed before it leaves your phone: no name, email, health information or anything people type.",
+  },
+  {
+    title: "Export and Deletion",
+    description:
+      "You can download a copy of your information from You → Privacy → Export your data, and the Care Lead can export everything in the circle. You can delete your account at any time with Delete My Account. Deleting a Care Lead's account deletes the circles they lead; when a caregiver deletes their account, what they recorded stays in the circle under \"Former caregiver\".",
+  },
+  {
+    title: "How Long We Keep It",
+    description:
+      "We keep your information while your account is open. When you delete something, or your account, it is removed from our live systems straight away, photos included. A closed care circle is deleted 30 days after it closes. Reported content is kept until one year after the report is resolved. Paid caregivers keep their own records of hours, invoices and payments. Copies in our database provider's backups are deleted after a limited period.",
+  },
+  {
+    title: "Service Providers",
+    description:
+      "Supabase (database, sign-in and file storage); Stripe (card payments for care invoices, when in-app payment is available); Microsoft PhotoDNA (checks shared photos); Expo (app updates and routing push notifications); Apple and Google (sign-in, push notifications and Premium purchases); Sentry (crash reports); Microsoft Graph (account emails and report alerts). They may use information only to provide their service to us.",
   },
 ] as const;
+
+export const REPORT_HOW =
+  "Tap Report on anything another person shares: messages, photos, care log entries, incident reports, items in the feed, handover notes, visit photos and profiles. Tap Block on a person's profile or in a chat to stop them contacting you.";
+
+export const REPORT_PROMISE =
+  "We review every report within 24 hours. HelperBoard has zero tolerance for objectionable content and abusive users: we remove the content and the person who posted it.";
 
 export const PRIVACY_NEVER_SELLS = "HelperBoard never sells your information and never uses it for advertising.";
 
