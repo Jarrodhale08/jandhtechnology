@@ -34,7 +34,7 @@ const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.ur
 // store wording. A new app policy version
 // means updating both.
 const APP_SIGN_UP_CONSENT_SHA256 = "58a8cc2b996180ccd64163501b8588ba71367d46a1cbcb78f07445a3506089b3";
-const APP_TERMS_SECTIONS_SHA256 = "e6c436e9bfda5deafc2a583f548734b17002231da08e374d095df02b66de335d";
+const APP_TERMS_SECTIONS_SHA256 = "1169e3c6ec5e02471bf875840d6bf6e75ef44b37e5578da1f5b587d213d431cb";
 // The app's src/legal/privacyPolicy.ts PRIVACY_POLICY_SHA256: JSON.stringify(PRIVACY_SECTIONS).
 const APP_PRIVACY_SHA256 = "0256f5dfdf0e6dd56913409daca318acd5b2e5e3341c4ff5ab23f8704fbca94f";
 
@@ -258,14 +258,16 @@ test("the Terms have zero tolerance and a 24-hour review, never 48 hours or emai
   }
 });
 
-test("the web Terms say Premium goes through the stores and care invoices can go through Stripe", () => {
+test("the web Terms say Premium goes through the stores and care invoices are paid outside the app", () => {
   const payments = section(3);
   assert.doesNotMatch(payments, /^Payments are processed through/);
   assert.match(payments, /Premium is paid through the Apple App Store or the Google Play Store/);
   assert.match(payments, /Care invoices .* are never paid through the Apple App Store or the Google Play Store/);
-  assert.match(payments, /Families can always pay a caregiver outside the app/);
-  assert.match(payments, /Stripe, Inc\. \("Stripe"\) when in-app payment is available/);
-  assert.match(payments, /0\.75%/);
+  assert.match(payments, /Families pay caregivers outside the app/);
+  // 1.0 ships without in-app card payments (Plan 9 moved to 1.1).
+  for (const s of TERMS_SECTIONS) {
+    for (const p of s.paragraphs) assert.doesNotMatch(p.text, /Stripe|card payment|Payments in the App/i, s.title);
+  }
 });
 
 test("the support page says how to report and block on every surface, the 24-hour review, and how to reach us", () => {

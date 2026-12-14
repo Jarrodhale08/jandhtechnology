@@ -56,7 +56,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
       { kind: "subheading", text: "Auto-renewal" },
       { text: `Subscriptions automatically renew unless cancelled before the renewal date. You can cancel at any time through your ${STORE_ACCOUNT} settings.` },
       { kind: "subheading", text: "Paying for care" },
-      { text: `Care invoices between a family and a caregiver are separate from Premium and are never paid through ${STORE_NAME}. Families can always pay a caregiver outside the app, and HelperBoard only records those payments. Card payments for care invoices are processed by Stripe, Inc. ("Stripe") when in-app payment is available; HelperBoard then keeps 0.75% of each payment, and the Payments in the App section of these Terms sets out the fees, refunds and disputes.` },
+      { text: `Care invoices between a family and a caregiver are separate from Premium and are never paid through ${STORE_NAME}. Families pay caregivers outside the app, and HelperBoard only records those payments. HelperBoard is not a party to them, and is not a payment processor, employer or agency.` },
     ],
   },
   {
