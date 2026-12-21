@@ -8,9 +8,10 @@ export function joinList(items: string[]): string {
 export function appFaq(app: PortfolioApp): { question: string; answer: string }[] {
   const native = app.platforms.filter((p) => p !== "Web");
   const where = [
-    `${app.name} is available on ${joinList(native)}.`,
+    native.length ? `${app.name} is available on ${joinList(native)}.` : "",
     app.webApp ? `It also works in a web browser at [${app.webApp.label}](${app.webApp.url}).` : "",
     app.iosStatus === "in-review" ? "The iPhone version is in App Review." : "",
+    app.iosStatus === "coming-soon" ? `${app.name} is coming soon to iPhone and iPad; it is not on the App Store yet.` : "",
     app.androidStatus === "coming-soon" ? "An Android version is coming soon; it is not on Google Play yet." : "",
   ]
     .filter(Boolean)
@@ -26,5 +27,6 @@ export function appFaq(app: PortfolioApp): { question: string; answer: string }[
       question: `Who makes ${app.name}?`,
       answer: `${maker} For help, see [${app.name} support](${app.supportUrl}).`,
     },
+    ...(app.faq ?? []),
   ];
 }
