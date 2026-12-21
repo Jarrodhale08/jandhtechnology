@@ -9,7 +9,7 @@ import {
   LegalP,
 } from "@/components/legal";
 
-const LAST_UPDATED = "April 27, 2026";
+const LAST_UPDATED = "December 21, 2026";
 const EFFECTIVE_DATE = "April 27, 2026";
 
 export const metadata: Metadata = {
@@ -76,6 +76,10 @@ export default function PrivacyPage() {
                   Add customers, jobs, quotes, invoices, expenses, inventory, or other records
                 </li>
                 <li>Upload photos, sketches, or other content</li>
+                <li>
+                  Write journal entries, including information you choose to add about your own
+                  children (see Section 8.1)
+                </li>
                 <li>Send messages or contact us for support</li>
                 <li>Respond to surveys or provide feedback</li>
               </LegalList>
@@ -299,7 +303,9 @@ export default function PrivacyPage() {
             <LegalSubSection number="4.4" title="With Your Direction">
               <LegalP>
                 We share information at your explicit direction — for example, when you generate a
-                PDF quote or invoice and email or share it with your customer.
+                PDF quote or invoice and email or share it with your customer, or when you invite a
+                family member to a shared journal and choose to share your entries with them. You
+                can stop sharing at any time.
               </LegalP>
             </LegalSubSection>
             <LegalSubSection number="4.5" title="No Sale of Personal Information">
@@ -324,6 +330,10 @@ export default function PrivacyPage() {
                 <strong className="text-white">Business records (jobs, invoices, expenses):</strong>{" "}
                 until you delete them or your account, plus a reasonable period to comply with tax
                 and legal obligations
+              </li>
+              <li>
+                <strong className="text-white">Journal entries, child profiles and photos:</strong>{" "}
+                until you delete them, delete your journal data, or delete your account
               </li>
               <li>
                 <strong className="text-white">Diagnostic logs:</strong> typically up to 90 days
@@ -449,6 +459,35 @@ export default function PrivacyPage() {
               </a>{" "}
               and we will promptly delete it.
             </LegalP>
+            <LegalSubSection number="8.1" title="Information Parents Provide About Their Children">
+              <LegalP>
+                Some of our Apps, such as Every Little Day, are family journals used by parents and
+                guardians, not by children. A parent may add information about their own child: a
+                first name, a birthday, whether the child is a boy or a girl, photos, and the
+                journal entries they write. We collect this only from the parent&rsquo;s account,
+                never from the child.
+              </LegalP>
+              <LegalList>
+                <li>
+                  We use it only to provide the journal and the keepsakes you ask for (books,
+                  calendars, exports and share cards). We never sell it, never use it for
+                  advertising, and never use it to train AI models.
+                </li>
+                <li>
+                  It is private to your account. A co-parent you invite sees your entries only while
+                  you choose to share them, and nothing is posted or shared outside the App unless
+                  you approve it.
+                </li>
+                <li>
+                  Please keep medical details out of journal entries; the App is not built to store
+                  health information.
+                </li>
+                <li>
+                  You can edit or delete any entry or child profile in the App, delete all of your
+                  journal data at any time in Settings, or email us to do it for you.
+                </li>
+              </LegalList>
+            </LegalSubSection>
           </LegalSection>
 
           <LegalSection id="international-transfers" number="9" title="International Data Transfers">
@@ -475,7 +514,8 @@ export default function PrivacyPage() {
           <LegalSection id="push-notifications" number="11" title="Push Notifications">
             <LegalP>
               With your permission, we send push notifications for events such as quote
-              acceptances, payment receipts, and job updates. You can disable push notifications at
+              acceptances, payment receipts, job updates, and daily journal reminders (some reminders
+              are scheduled on your device and never pass through our servers). You can disable push notifications at
               any time in your device settings; doing so will not affect your ability to use the
               Apps.
             </LegalP>
