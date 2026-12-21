@@ -120,7 +120,11 @@ export function AppPageView({ slug }: { slug: string }) {
       <OfficialLinks app={app} />
       <FaqList items={faq} title={`${app.name} questions`} />
       <MoreApps current={app.slug} />
-      <FactsChecked date={FACTS_CHECKED_AT} />
+      {app.iosStatus === "coming-soon" ? (
+        <FactsChecked date={app.factsCheckedAt ?? FACTS_CHECKED_AT} source="the app itself" />
+      ) : (
+        <FactsChecked date={FACTS_CHECKED_AT} />
+      )}
     </PageShell>
   );
 }

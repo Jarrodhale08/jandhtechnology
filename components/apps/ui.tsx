@@ -112,6 +112,7 @@ export function StoreBadges({ app }: { app: PortfolioApp }) {
         </a>
       )}
       {app.iosStatus === "in-review" && <Pill tone="amber">iPhone: in App Review</Pill>}
+      {app.iosStatus === "coming-soon" && <Pill tone="amber">iPhone and iPad: coming soon</Pill>}
       {app.androidStatus === "coming-soon" && <Pill tone="amber">Android coming soon</Pill>}
     </div>
   );
@@ -228,7 +229,7 @@ export function AppCard({ app, headingLevel = "h2" }: { app: PortfolioApp; headi
   );
 }
 
-export function FactsChecked({ date }: { date: string }) {
+export function FactsChecked({ date, source = "the store listings" }: { date: string; source?: string }) {
   const formatted = new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
@@ -237,7 +238,7 @@ export function FactsChecked({ date }: { date: string }) {
   });
   return (
     <p className="mt-10 text-sm text-[#a4a4ae]">
-      Details checked against the store listings on <time dateTime={date}>{formatted}</time>.
+      Details checked against {source} on <time dateTime={date}>{formatted}</time>.
     </p>
   );
 }

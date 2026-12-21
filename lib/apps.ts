@@ -23,7 +23,7 @@ export type PortfolioApp = {
   category: string;
   applicationCategory: string;
   appStoreId?: string;
-  iosStatus: "live" | "in-review";
+  iosStatus: "live" | "in-review" | "coming-soon";
   playPackage?: string;
   androidStatus: "live" | "coming-soon" | "none";
   platforms: string[];
@@ -42,6 +42,8 @@ export type PortfolioApp = {
   hasOwnPage: boolean;
   metaTitle: string;
   metaDescription: string;
+  faq?: { question: string; answer: string }[];
+  factsCheckedAt?: string;
 };
 
 const site = (path: string) => `${SITE_URL}${path}`;
@@ -542,6 +544,98 @@ export const APPS: PortfolioApp[] = [
     metaDescription:
       "Coffee Tasting: Cupping Notes is a cupping app and coffee tasting journal: record every cupping-sheet field from 250+ flavor terms, offline. On Google Play now.",
   },
+  {
+    slug: "every-little-day",
+    path: "/every-little-day",
+    name: "Every Little Day",
+    storeName: "Every Little Day: Parent Journal",
+    alternateNames: ["Every Little Day journal"],
+    tagline: "A daily journal for parents, made into books and a look-back calendar",
+    category: "Parenting",
+    applicationCategory: "LifestyleApplication",
+    iosStatus: "coming-soon",
+    factsCheckedAt: "2026-12-21",
+    androidStatus: "none",
+    platforms: [],
+    privacyUrl: site("/privacy"),
+    termsUrl: site("/terms"),
+    supportUrl: site("/support"),
+    summary:
+      "Every Little Day is a daily journal app for parents from J&H Technology LLC. Each day you write a short entry for each of your children: a reflection, the big moment, something that happened, what was hard, an affirmation you said to them, and one photo. A co-parent can journal for the same child, and each parent decides whether their own entries are shared. Your entries become keepsakes: a print-ready book with one day per page, a 12-month look-back calendar to print, a spreadsheet (CSV) export, and share cards that are only shared after you approve them. A daily reminder and a next-morning nudge after a missed day help you keep the habit. Your first 4 entries are free; Premium is $4.99 a month or $39.99 a year, with a 7-day free trial on the yearly plan for eligible new subscribers. It is coming soon to iPhone and iPad.",
+    features: [
+      {
+        heading: "A few minutes a day",
+        items: [
+          "One entry per child per day: a reflection, the big moment, an event, what was hard and an affirmation",
+          "One photo for each day",
+          "A daily reminder at the time you choose, and a gentle nudge the next morning if a day was missed",
+        ],
+      },
+      {
+        heading: "Every child, and both parents",
+        items: [
+          "Journals for as many children as you have, each with their own colour",
+          "Invite a co-parent with a one-time code to journal for the same child",
+          "Each parent decides whether their own entries are shared, and can change it any time",
+        ],
+      },
+      {
+        heading: "Keepsakes you can hold",
+        items: [
+          "A print-ready book of a month or a year, one day per page, to print wherever you like",
+          "A 12-month look-back calendar of the year's moments, ready to print",
+          "A spreadsheet (CSV) export of every entry",
+          "Share cards for a favourite day, shared only after you approve them",
+        ],
+      },
+      {
+        heading: "Private by design",
+        items: [
+          "Entries are private to your account; nothing is posted anywhere automatically",
+          "Delete any entry, any child or all of your journal data from the app",
+        ],
+      },
+    ],
+    pricing:
+      "Your first 4 entries are free. Premium for unlimited entries is $4.99 a month or $39.99 a year, with a 7-day free trial on the yearly plan for eligible new subscribers. Reading, editing saved entries and making keepsakes stay free.",
+    ownedByOrg: true,
+    hasOwnPage: true,
+    metaTitle: "Every Little Day: Daily Journal App for Parents",
+    metaDescription:
+      "Every Little Day is a daily journal for parents: a photo and a few lines for each child, shared with a co-parent, printed as a book and a look-back calendar.",
+    faq: [
+      {
+        question: "What should I write in a daily journal about my child?",
+        answer:
+          "Every Little Day gives you five short prompts so a day takes a few minutes: a reflection on the day, the big moment, something that happened, what was hard, and an affirmation you said to your child. You can add one photo. Write as much or as little as you like; every prompt is optional except that an entry needs something in it.",
+      },
+      {
+        question: "Can both parents keep the same journal for a child?",
+        answer:
+          "Yes. Invite your co-parent from the child's profile with a one-time code that works for 7 days. Each parent writes their own entries, and each parent decides whether their own entries are shared with the other. Only the parent who wrote an entry can change whether it is shared.",
+      },
+      {
+        question: "Can I turn my journal into a printed book?",
+        answer:
+          "Yes. Every Little Day makes a print-ready PDF book of a month or a whole year, with one day per page, its photo and your words. You can print it at home or at any print shop. A printable 12-month look-back calendar of the year's moments is included too.",
+      },
+      {
+        question: "Can I journal for more than one child?",
+        answer:
+          "Yes, for as many children as you have. Each child has their own journal and colour: blue or soft pink, chosen when you add them. With one child the whole app takes on that child's colour; with several, the app uses a neutral family colour and switches to each child's colour inside their journal.",
+      },
+      {
+        question: "How many free entries do I get?",
+        answer:
+          "Your first 4 entries are free. When you start a fifth, you can choose Premium for unlimited entries: $4.99 a month or $39.99 a year, with a 7-day free trial on the yearly plan for eligible new subscribers. Each parent has their own free entries, and Premium can be shared with your family through Apple Family Sharing.",
+      },
+      {
+        question: "Is my child's information private?",
+        answer:
+          "Your journal is private to your account. A co-parent sees your entries only while you share them, share cards are only shared after you approve them, and J&H Technology never sells your data or uses it for advertising. You can delete any entry, any child or all of your journal data from the app. See the [privacy policy](https://www.jandhtechnology.com/privacy#childrens-privacy).",
+      },
+    ],
+  },
 ];
 
 export function getApp(slug: string): PortfolioApp {
@@ -603,6 +697,7 @@ export function sameAsUrls(app: PortfolioApp): string[] {
 export function platformSummary(app: PortfolioApp): string {
   const parts = [...app.platforms];
   if (app.iosStatus === "in-review") parts.push("iPhone (in App Review)");
+  if (app.iosStatus === "coming-soon") parts.push("iPhone and iPad (coming soon)");
   if (app.androidStatus === "coming-soon") parts.push("Android (coming soon)");
   return parts.join(", ");
 }
@@ -610,6 +705,7 @@ export function platformSummary(app: PortfolioApp): string {
 export function operatingSystems(app: PortfolioApp): string {
   const os: string[] = [];
   if (app.iosStatus === "live") os.push("iOS 15.1 or later");
+  if (app.iosStatus === "coming-soon") os.push("iOS (coming soon)");
   if (app.androidStatus === "live") os.push("Android");
   if (app.webApp) os.push("Web browser");
   return os.join(", ");

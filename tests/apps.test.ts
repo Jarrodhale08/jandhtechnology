@@ -223,7 +223,11 @@ test("RepairRadar guides and FAQ", () => {
 });
 
 test("per-app FAQ: four answers, honest about Android and who builds the app", () => {
-  for (const a of PAGE_APPS) assert.equal(appFaq(a).length, 4);
+  for (const a of PAGE_APPS) {
+    const faq = appFaq(a);
+    assert.equal(faq.length, 4 + (a.faq?.length ?? 0), a.slug);
+    assert.deepEqual(faq.slice(4), a.faq ?? [], `${a.slug}: the app's own questions follow the four standard ones`);
+  }
   assert.equal(joinList([]), "");
   assert.equal(joinList(["Android"]), "Android");
   assert.equal(joinList(["iPhone", "iPad"]), "iPhone and iPad");
@@ -251,4 +255,33 @@ test("llms sections list every app, guide and official link", () => {
   }
   assert.match(full, /Pro \$12\.99\/month or \$129\.99\/year/);
   assert.ok(!/aggregateRating|stars|downloads|award/i.test(full));
+});
+
+test("coming soon: Every Little Day has no store links, says it is coming soon, and keeps its own FAQ", () => {
+  const eld = getApp("every-little-day");
+  assert.equal(eld.iosStatus, "coming-soon");
+  assert.equal(appStoreUrl(eld), undefined);
+  assert.equal(playUrl(eld), undefined);
+  assert.deepEqual(sameAsUrls(eld), []);
+  assert.equal(platformSummary(eld), "iPhone and iPad (coming soon)");
+  assert.equal(operatingSystems(eld), "iOS (coming soon)");
+  const faq = appFaq(eld);
+  const where = faq.find((f) => f.question === "Which devices does Every Little Day work on?");
+  assert.equal(where?.answer, "Every Little Day is coming soon to iPhone and iPad; it is not on the App Store yet.");
+  assert.ok(faq.some((f) => f.question === "Can both parents keep the same journal for a child?"));
+  assert.equal(faq.length, 4 + (eld.faq?.length ?? 0));
+  assert.equal(new Set(faq.map((f) => f.question)).size, faq.length);
+  const n = roundTrip(mobileAppJsonLd(eld));
+  assert.equal(n.installUrl, undefined);
+  assert.equal((n.offers as Node[])[0].url, `${SITE}/every-little-day`);
+  assert.equal(officialLinks(eld).find((l) => l.kind === "privacy")?.url, `${SITE}/privacy`);
+});
+
+test("prices on the Every Little Day page match the subscription products", () => {
+  const eld = getApp("every-little-day");
+  for (const text of [eld.summary, eld.pricing, ...(eld.faq ?? []).map((f) => f.answer)]) {
+    for (const price of text.match(/\$\d+\.\d{2}/g) ?? []) assert.ok(["$4.99", "$39.99"].includes(price), price);
+  }
+  assert.match(eld.pricing, /first 4 entries are free/);
+  assert.match(eld.pricing, /7-day free trial on the yearly plan/);
 });
