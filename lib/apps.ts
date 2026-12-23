@@ -589,9 +589,9 @@ export const APPS: PortfolioApp[] = [
         ],
       },
       {
-        heading: "Keepsakes you can hold",
+        heading: "Keepsakes you can print",
         items: [
-          "Print-ready monthly and yearly books, one day per page, to print wherever you like",
+          "Monthly and yearly books as print-ready PDFs, with room for every day, to print wherever you like",
           "A 12-month look-back calendar of the year's moments, ready to print",
           "A spreadsheet (CSV) export of every entry",
           "Share cards for a favourite day, shared only after you approve them",
@@ -647,7 +647,7 @@ export const APPS: PortfolioApp[] = [
       {
         question: "Can I print a baby book?",
         answer:
-          "Yes, Dear Kiddo makes print-ready keepsake books on your phone: a PDF of a month or a whole year, one day per page with its photo and your words, which you can print at home or at any print shop. A printable 12-month look-back calendar is included too. Ordering printed books from inside the app is coming soon.",
+          "Yes, Dear Kiddo makes print-ready keepsake books on your phone: a PDF of a month or a whole year, with each day's photo and your words, which you can print at home or at any print shop. A printable 12-month look-back calendar is included too.",
       },
       {
         question: "Does it work offline?",
