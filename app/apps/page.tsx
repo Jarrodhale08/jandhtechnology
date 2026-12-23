@@ -62,7 +62,7 @@ export default function AppsPage() {
           </div>
           <p className="text-[#d4d4dc] leading-relaxed mb-6 max-w-3xl">{flagship.summary}</p>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <StoreBadges app={flagship} />
+            <StoreBadges app={flagship} placement="apps-index" />
             <p className="flex flex-wrap gap-x-5 gap-y-2">
               <Link href={flagship.path} className={LINK}>
                 About RepairRadar

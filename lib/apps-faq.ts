@@ -1,4 +1,4 @@
-import { ORG_NAME, type PortfolioApp } from "@/lib/apps";
+import { ORG_NAME, appStoreLink, type PortfolioApp } from "@/lib/apps";
 
 export function joinList(items: string[]): string {
   if (items.length <= 1) return items.join("");
@@ -10,6 +10,7 @@ export function appFaq(app: PortfolioApp): { question: string; answer: string }[
   const where = [
     native.length ? `${app.name} is available on ${joinList(native)}.` : "",
     app.webApp ? `It also works in a web browser at [${app.webApp.label}](${app.webApp.url}).` : "",
+    app.iosStatus === "live" && app.appStoreCampaign ? `Download it on the [App Store](${appStoreLink(app, "faq")}).` : "",
     app.iosStatus === "in-review" ? "The iPhone version is in App Review." : "",
     app.iosStatus === "coming-soon" ? `${app.name} is coming soon to iPhone and iPad; it is not on the App Store yet.` : "",
     app.androidStatus === "coming-soon" ? "An Android version is coming soon; it is not on Google Play yet." : "",
