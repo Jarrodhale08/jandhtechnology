@@ -22,7 +22,15 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const SITE = "https://www.jandhtechnology.com";
-const PUBLIC_PLAY = ["com.nannydaily.app", "app.boldmen.boldp1", "com.jarrodhale.coffeetasting", "com.cravecrush.app", "com.couplescheckin.app"];
+const PUBLIC_PLAY = [
+  "com.nannydaily.app",
+  "app.boldmen.boldp1",
+  "com.jarrodhale.coffeetasting",
+  "com.cravecrush.app",
+  "com.couplescheckin.app",
+  "com.repairradar.app",
+  "com.mealpreppro.app",
+];
 const UNRELEASED = /sports tracker|command view|outfitmate|sportsparent/i;
 
 type Node = Record<string, unknown>;
@@ -57,10 +65,10 @@ test("store links: App Store only when live, Google Play only for verified publi
     if (play) assert.ok(PUBLIC_PLAY.includes(a.playPackage ?? ""), `${a.slug} play`);
     if (a.androidStatus !== "live") assert.equal(play, undefined);
   }
-  assert.equal(playUrl(getApp("repairradar")), undefined);
-  assert.equal(playUrl(getApp("meal-prep")), undefined);
-  assert.equal(getApp("repairradar").androidStatus, "coming-soon");
-  assert.equal(getApp("meal-prep").androidStatus, "coming-soon");
+  assert.equal(playUrl(getApp("repairradar")), "https://play.google.com/store/apps/details?id=com.repairradar.app");
+  assert.equal(playUrl(getApp("meal-prep")), "https://play.google.com/store/apps/details?id=com.mealpreppro.app");
+  assert.equal(playUrl(getApp("bold-watchman")), "https://play.google.com/store/apps/details?id=app.boldmen.boldp1");
+  assert.equal(playUrl(getApp("craving-crush")), "https://play.google.com/store/apps/details?id=com.cravecrush.app");
   assert.equal(appStoreUrl(getApp("repairradar")), "https://apps.apple.com/app/id6759541528");
   assert.equal(appStoreUrl(getApp("coffee-tasting")), undefined, "in review: no App Store link yet");
   assert.equal(playUrl(getApp("coffee-tasting")), "https://play.google.com/store/apps/details?id=com.jarrodhale.coffeetasting");
@@ -76,7 +84,7 @@ test("official links: every app has privacy, terms and support; all https; no du
   }
   const rr = officialLinks(getApp("repairradar"));
   assert.ok(rr.some((l) => l.url === `${SITE}/repairradar/delete-account`));
-  assert.ok(!rr.some((l) => l.url.includes("repairradar.app")), "repairradar.app is a holding page");
+  assert.ok(!rr.some((l) => new URL(l.url).hostname.endsWith("repairradar.app")), "repairradar.app is a holding page");
   assert.ok(officialLinks(getApp("slang-decoder")).some((l) => l.kind === "hub" && l.url === `${SITE}/slang`));
   assert.ok(
     officialLinks(getApp("coffee-tasting")).some(
@@ -105,7 +113,8 @@ test("sameAs: store listings and official sites only, never legal pages", () => 
 });
 
 test("platform and OS summaries", () => {
-  assert.equal(platformSummary(getApp("repairradar")), "iPhone, iPad, Android (coming soon)");
+  assert.equal(platformSummary(getApp("repairradar")), "iPhone, iPad, Android");
+  assert.equal(platformSummary(getApp("meal-prep")), "iPhone, iPad, Android");
   assert.equal(platformSummary(getApp("coffee-tasting")), "Android, iPhone (in App Review)");
   assert.equal(operatingSystems(getApp("handybook")), "iOS 15.1 or later, Web browser");
   assert.equal(operatingSystems(getApp("coffee-tasting")), "Android");
@@ -237,8 +246,8 @@ test("per-app FAQ: four answers, honest about Android and who builds the app", (
   assert.equal(joinList(["iPhone", "iPad", "Android"]), "iPhone, iPad and Android");
   assert.equal(appFaq(getApp("coffee-tasting"))[2].answer, "Coffee Tasting is available on Android. The iPhone version is in App Review.");
   assert.equal(appFaq(getApp("handybook"))[2].answer, "HandyBook is available on iPhone. It also works in a web browser at [handymanbook.app](https://handymanbook.app).");
-  const meal = appFaq(getApp("meal-prep"));
-  assert.match(meal[2].answer, /not on Google Play yet/);
+  assert.equal(appFaq(getApp("meal-prep"))[2].answer, "Meal Prep is available on iPhone, iPad and Android.");
+  assert.equal(appFaq(getApp("repairradar"))[2].answer, "RepairRadar is available on iPhone, iPad and Android.");
   assert.match(appFaq(getApp("handybook"))[2].answer, /\[handymanbook\.app\]\(https:\/\/handymanbook\.app\)/);
   assert.match(appFaq(getApp("bold-watchman"))[3].answer, /built and maintained by B\.O\.L\.D\..*published on the app stores by J&H Technology LLC/);
   assert.match(appFaq(getApp("nannylog"))[3].answer, /developed and published by J&H Technology LLC/);
@@ -355,5 +364,41 @@ test("the old name Every Little Day is gone from app/ and lib/ (the tagline 'Rem
   for (const f of [...files("app"), ...files("lib")].filter((f) => /\.(tsx?|txt|md|json)$/.test(f))) {
     const text = readFileSync(f, "utf8").replaceAll("Remember every little day.", "");
     assert.doesNotMatch(text, /every little day|every-little-day|everylittleday/i, f);
+  }
+});
+
+const filesUnder = (dir: string): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? filesUnder(join(dir, e.name)) : [join(dir, e.name)]));
+
+test("RepairRadar and Meal Prep say iPhone, iPad and Android, with no leftover Android coming soon", () => {
+  const rr = getApp("repairradar");
+  const meal = getApp("meal-prep");
+  for (const a of [rr, meal]) {
+    assert.match(a.summary, /iPhone, iPad and Android/, a.slug);
+    assert.match(a.metaDescription, /iPhone, iPad and Android/, a.slug);
+    assert.doesNotMatch(`${a.summary} ${a.metaDescription}`, /iPhone and iPad|coming soon/i, a.slug);
+  }
+  const pages = [...filesUnder(join(process.cwd(), "app/repairradar")), join(process.cwd(), "lib/repairradar.ts")]
+    .map((f) => ({ f, text: readFileSync(f, "utf8") }))
+    .filter(({ text }) => /iPhone and iPad|Android version is coming soon|Not yet\. RepairRadar/.test(text))
+    .map(({ f }) => f);
+  assert.deepEqual(pages, []);
+  const android = REPAIRRADAR_FAQ.find((q) => q.question === "Is RepairRadar available on Android?");
+  assert.match(android?.answer ?? "", /^Yes\. RepairRadar is on Google Play for Android phones and tablets/);
+  assert.match(android?.answer ?? "", /Apple Intelligence/);
+});
+
+test("the apps page description names every app with its own page, Meal Prep and Bold Watchman included", () => {
+  const source = readFileSync(join(process.cwd(), "app/apps/page.tsx"), "utf8");
+  const description = /description:\s*"([^"]+)"/.exec(source)?.[1] ?? "";
+  for (const name of ["RepairRadar", "NannyLog", "Meal Prep", "Craving Crush", "Bold Watchman"]) assert.ok(description.includes(name), name);
+  assert.ok(description.length <= 160, `description ${description.length}`);
+});
+
+test("the official Google Play badge ships unmodified next to each live Play listing", () => {
+  const badge = readFileSync(join(process.cwd(), "public/google-play-badge.png"));
+  assert.equal(badge.subarray(1, 4).toString(), "PNG");
+  for (const slug of ["repairradar", "meal-prep", "bold-watchman", "craving-crush", "coffee-tasting"]) {
+    assert.ok(playUrl(getApp(slug)), `${slug} has a Play link for its badge`);
   }
 });

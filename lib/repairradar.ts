@@ -74,7 +74,7 @@ export const REPAIRRADAR_FAQ: Faq[] = [
   {
     question: "What is RepairRadar?",
     answer:
-      "RepairRadar is a home maintenance app for iPhone and iPad from J&H Technology LLC. It logs every home repair with its cost, photos, status and due date, runs recurring maintenance schedules with reminders, tracks warranties, stores receipts and manuals, and exports PDF or CSV reports.",
+      "RepairRadar is a home maintenance app for iPhone, iPad and Android from J&H Technology LLC. It logs every home repair with its cost, photos, status and due date, runs recurring maintenance schedules with reminders, tracks warranties, stores receipts and manuals, and exports PDF or CSV reports.",
   },
   {
     question: "Is RepairRadar free?",
@@ -84,17 +84,17 @@ export const REPAIRRADAR_FAQ: Faq[] = [
   {
     question: "How much does RepairRadar cost?",
     answer:
-      "Premium is $6.99 a month or $69.99 a year, Pro is $12.99 a month or $129.99 a year, and Property Manager is $19.99 a month or $199.99 a year. Paying yearly costs about 17% less than paying monthly. Prices are in US dollars and the App Store shows the price for your country before you confirm.",
+      "Premium is $6.99 a month or $69.99 a year, Pro is $12.99 a month or $129.99 a year, and Property Manager is $19.99 a month or $199.99 a year. Paying yearly costs about 17% less than paying monthly. Prices are in US dollars, and the App Store or Google Play shows the price for your country before you confirm.",
   },
   {
     question: "Does RepairRadar have a free trial?",
     answer:
-      "Yes. Every paid plan has a 7-day free trial for eligible new subscribers. The subscription renews automatically unless you cancel at least 24 hours before the trial or period ends, in your Apple Account subscription settings.",
+      "Yes. Every paid plan has a 7-day free trial for eligible new subscribers. The subscription renews automatically unless you cancel at least 24 hours before the trial or period ends, in your Apple Account or Google Play subscription settings.",
   },
   {
     question: "Is RepairRadar available on Android?",
     answer:
-      "Not yet. RepairRadar is available on the App Store for iPhone and iPad, and an Android version is coming soon. This page will link to Google Play when it is public.",
+      "Yes. RepairRadar is on Google Play for Android phones and tablets, as well as on the App Store. The AI Repair Assistant runs on Apple Intelligence, so it is available on supported iPhones only.",
   },
   {
     question: "Can I use RepairRadar without an account?",

@@ -17,7 +17,7 @@ function Plans() {
       <SectionHeading id="plans-heading">Plans and pricing</SectionHeading>
       <p className="text-[#d4d4dc] leading-relaxed mb-6 max-w-3xl">
         RepairRadar is free to download. Every paid plan has a {TRIAL_DAYS}-day free trial for eligible new subscribers
-        and is billed monthly or yearly through your Apple Account.
+        and is billed monthly or yearly through your Apple Account or Google Play.
       </p>
       <ul className="grid gap-4 sm:grid-cols-2">
         {PLANS.map((plan) => {
@@ -56,9 +56,9 @@ function Plans() {
         })}
       </ul>
       <p className="mt-6 text-sm text-[#b4b4be] leading-relaxed max-w-3xl">
-        Prices are in US dollars; the App Store shows the price in your currency before you confirm. Subscriptions
+        Prices are in US dollars; the App Store or Google Play shows the price in your currency before you confirm. Subscriptions
         renew automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel
-        them in your Apple Account settings.
+        them in your Apple Account or Google Play settings.
       </p>
     </section>
   );

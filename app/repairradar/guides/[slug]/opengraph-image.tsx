@@ -15,6 +15,6 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     eyebrow: "RepairRadar guide",
     title: guide?.title ?? "Home maintenance guides",
     subtitle: "Practical advice from RepairRadar",
-    footer: ["RepairRadar for iPhone and iPad", "jandhtechnology.com/repairradar"],
+    footer: ["RepairRadar for iPhone, iPad and Android", "jandhtechnology.com/repairradar"],
   });
 }

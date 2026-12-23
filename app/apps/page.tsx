@@ -13,7 +13,7 @@ const URL = `${SITE_URL}/apps`;
 export const metadata = pageMetadata({
   title: "Apps by J&H Technology: iPhone, Android and Web",
   description:
-    "Every app published by J&H Technology LLC: RepairRadar, NannyLog, Meal Prep, Craving Crush, HandyBook, Stronger Couple, Slang Decoder, ProTravel and more.",
+    "Every app published by J&H Technology LLC: RepairRadar, NannyLog, Meal Prep, Craving Crush, Bold Watchman, HandyBook, Stronger Couple, ProTravel and more.",
   path: "/apps",
 });
 

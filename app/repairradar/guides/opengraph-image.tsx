@@ -9,6 +9,6 @@ export default function Image() {
     eyebrow: "RepairRadar guides",
     title: "Home maintenance guides",
     subtitle: "Checklists and record-keeping for homeowners and landlords",
-    footer: ["RepairRadar for iPhone and iPad", "jandhtechnology.com/repairradar"],
+    footer: ["RepairRadar for iPhone, iPad and Android", "jandhtechnology.com/repairradar"],
   });
 }
