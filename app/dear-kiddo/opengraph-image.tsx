@@ -3,8 +3,8 @@ import { appOgImage } from "@/components/apps/og";
 
 export const size = OG_SIZE;
 export const contentType = "image/png";
-export const alt = "Every Little Day: a daily journal for parents, made into books and a look-back calendar";
+export const alt = "Dear Kiddo: a private parent journal for iPhone and iPad, made into print-ready keepsake books";
 
 export default function Image() {
-  return appOgImage("every-little-day");
+  return appOgImage("dear-kiddo");
 }

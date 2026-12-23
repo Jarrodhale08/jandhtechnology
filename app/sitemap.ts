@@ -37,9 +37,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: path === "/" ? "monthly" : "yearly",
     priority: path === "/" ? 1 : 0.3,
   }));
+  const appDates = new Map(PAGE_APPS.map((a) => [a.path, a.factsCheckedAt ?? FACTS_CHECKED_AT]));
   const appPages: MetadataRoute.Sitemap = ["/apps", ...PAGE_APPS.map((a) => a.path), "/repairradar/guides"].map((path) => ({
     url: `${SITE_URL}${path}`,
-    lastModified: new Date(FACTS_CHECKED_AT),
+    lastModified: new Date(appDates.get(path) ?? FACTS_CHECKED_AT),
     changeFrequency: "monthly",
     priority: path === "/apps" || path === "/repairradar" ? 0.9 : 0.8,
   }));

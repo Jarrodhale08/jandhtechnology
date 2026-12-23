@@ -461,7 +461,7 @@ export default function PrivacyPage() {
             </LegalP>
             <LegalSubSection number="8.1" title="Information Parents Provide About Their Children">
               <LegalP>
-                Some of our Apps, such as Every Little Day, are family journals used by parents and
+                Some of our Apps, such as Dear Kiddo, are family journals used by parents and
                 guardians, not by children. A parent may add information about their own child: a
                 first name, a birthday, whether the child is a boy or a girl, photos, and the
                 journal entries they write. We collect this only from the parent&rsquo;s account,
