@@ -5,13 +5,14 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { SLANG_LINK } from "@/components/slang/ui";
 import {
-  appStoreUrl,
+  appStoreLink,
   officialLinks,
   platformSummary,
   playUrl,
   type FeatureGroup,
   type LinkKind,
   type PortfolioApp,
+  type StorePlacement,
 } from "@/lib/apps";
 import { splitLinks } from "@/lib/slang-pages";
 
@@ -83,8 +84,8 @@ export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone
   );
 }
 
-export function StoreBadges({ app }: { app: PortfolioApp }) {
-  const ios = appStoreUrl(app);
+export function StoreBadges({ app, placement = "hero" }: { app: PortfolioApp; placement?: StorePlacement }) {
+  const ios = appStoreLink(app, placement);
   const android = playUrl(app);
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -137,7 +138,8 @@ export function OfficialLinks({ app, headingId = "official-links-heading" }: { a
       <ul className="grid gap-2 sm:grid-cols-2">
         {officialLinks(app).map((l) => {
           const internal = l.url.startsWith("https://www.jandhtechnology.com/");
-          const href = internal ? l.url.replace("https://www.jandhtechnology.com", "") : l.url;
+          const external = l.kind === "app-store" ? (appStoreLink(app, "footer") ?? l.url) : l.url;
+          const href = internal ? l.url.replace("https://www.jandhtechnology.com", "") : external;
           return (
             <li key={l.url} className="rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 min-w-0">
               <span className="block text-xs uppercase tracking-wider text-[#a4a4ae] mb-1">{KIND_LABEL[l.kind]}</span>
