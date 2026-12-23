@@ -45,7 +45,10 @@ export type PortfolioApp = {
   faq?: { question: string; answer: string }[];
   factsCheckedAt?: string;
   subscriptions?: { name: string; monthly: number; yearly: number; description: string }[];
+  appStoreCampaign?: string;
 };
+
+export type StorePlacement = "hero" | "faq" | "footer" | "apps-index";
 
 const site = (path: string) => `${SITE_URL}${path}`;
 
@@ -555,6 +558,7 @@ export const APPS: PortfolioApp[] = [
     category: "Parenting",
     applicationCategory: "LifestyleApplication",
     appStoreId: "6850465858",
+    appStoreCampaign: "jh-site-dear-kiddo",
     iosStatus: "coming-soon",
     factsCheckedAt: "2026-12-22",
     androidStatus: "none",
@@ -675,6 +679,14 @@ export function appJsonLdId(app: PortfolioApp): string {
 
 export function appStoreUrl(app: PortfolioApp): string | undefined {
   return app.appStoreId && app.iosStatus === "live" ? `https://apps.apple.com/app/id${app.appStoreId}` : undefined;
+}
+
+// The canonical listing URL stays plain for JSON-LD and llms.txt; links people click carry Apple's
+// campaign token so App Store Connect can attribute downloads to each spot on the site.
+export function appStoreLink(app: PortfolioApp, placement: StorePlacement): string | undefined {
+  const url = appStoreUrl(app);
+  if (!url || !app.appStoreCampaign) return url;
+  return `${url}?${new URLSearchParams({ ct: `${app.appStoreCampaign}-${placement}`, mt: "8" })}`;
 }
 
 export function playUrl(app: PortfolioApp): string | undefined {
