@@ -44,6 +44,7 @@ export type PortfolioApp = {
   metaDescription: string;
   faq?: { question: string; answer: string }[];
   factsCheckedAt?: string;
+  subscriptions?: { name: string; monthly: number; yearly: number; description: string }[];
 };
 
 const site = (path: string) => `${SITE_URL}${path}`;
@@ -545,44 +546,46 @@ export const APPS: PortfolioApp[] = [
       "Coffee Tasting: Cupping Notes is a cupping app and coffee tasting journal: record every cupping-sheet field from 250+ flavor terms, offline. On Google Play now.",
   },
   {
-    slug: "every-little-day",
-    path: "/every-little-day",
-    name: "Every Little Day",
-    storeName: "Every Little Day: Parent Journal",
-    alternateNames: ["Every Little Day journal"],
-    tagline: "A daily journal for parents, made into books and a look-back calendar",
+    slug: "dear-kiddo",
+    path: "/dear-kiddo",
+    name: "Dear Kiddo",
+    storeName: "Dear Kiddo: Parent Journal",
+    alternateNames: ["Dear Kiddo parent journal"],
+    tagline: "A private parent journal for each child, made into keepsake books",
     category: "Parenting",
     applicationCategory: "LifestyleApplication",
+    appStoreId: "6850465858",
     iosStatus: "coming-soon",
-    factsCheckedAt: "2026-12-21",
+    factsCheckedAt: "2026-12-22",
     androidStatus: "none",
     platforms: [],
     privacyUrl: site("/privacy"),
     termsUrl: site("/terms"),
     supportUrl: site("/support"),
     summary:
-      "Every Little Day is a daily journal app for parents from J&H Technology LLC. Each day you write a short entry for each of your children: a reflection, the big moment, something that happened, what was hard, an affirmation you said to them, and one photo. A co-parent can journal for the same child, and each parent decides whether their own entries are shared. Your entries become keepsakes: a print-ready book with one day per page, a 12-month look-back calendar to print, a spreadsheet (CSV) export, and share cards that are only shared after you approve them. A daily reminder and a next-morning nudge after a missed day help you keep the habit. Your first 4 entries are free; Premium is $4.99 a month or $39.99 a year, with a 7-day free trial on the yearly plan for eligible new subscribers. It is coming soon to iPhone and iPad.",
+      "Dear Kiddo is a private daily parent journal for iPhone and iPad from J&H Technology LLC, coming soon to the App Store. Each day you write one short entry for each child: a reflection, the big moment, something that happened, what was hard, an affirmation you said to them, and one photo. You can invite family, such as a partner or grandparents, and each person controls whether their own entries are shared. Your entries become a keepsake book: print-ready books of a month or a year, a 12-month look-back calendar, a spreadsheet export, and share cards that are only shared after you approve them. It works offline and syncs when you are back online, has an optional daily reminder and no ads. Your first 4 entries are free; Premium is $4.99 a month or $39.99 a year, and Premium Family is $7.99 a month or $59.99 a year.",
     features: [
       {
         heading: "A few minutes a day",
         items: [
           "One entry per child per day: a reflection, the big moment, an event, what was hard and an affirmation",
           "One photo for each day",
-          "A daily reminder at the time you choose, and a gentle nudge the next morning if a day was missed",
+          "An optional daily reminder at the time you choose, and a nudge the next morning if a day was missed",
+          "Works offline and syncs when you are back online",
         ],
       },
       {
-        heading: "Every child, and both parents",
+        heading: "A family journal",
         items: [
-          "Journals for as many children as you have, each with their own colour",
-          "Invite a co-parent with a one-time code to journal for the same child",
-          "Each parent decides whether their own entries are shared, and can change it any time",
+          "A journal for each of your children, from baby to toddler and beyond",
+          "Invite family, such as a partner or grandparents, to journal for the same child",
+          "Each person decides whether their own entries are shared, and can change it any time",
         ],
       },
       {
         heading: "Keepsakes you can hold",
         items: [
-          "A print-ready book of a month or a year, one day per page, to print wherever you like",
+          "Print-ready monthly and yearly books, one day per page, to print wherever you like",
           "A 12-month look-back calendar of the year's moments, ready to print",
           "A spreadsheet (CSV) export of every entry",
           "Share cards for a favourite day, shared only after you approve them",
@@ -592,47 +595,63 @@ export const APPS: PortfolioApp[] = [
         heading: "Private by design",
         items: [
           "Entries are private to your account; nothing is posted anywhere automatically",
+          "No ads, and your journal is never sold or used for advertising",
           "Delete any entry, any child or all of your journal data from the app",
+          "For iPhone and iPad",
         ],
       },
     ],
     pricing:
-      "Your first 4 entries are free. Premium for unlimited entries is $4.99 a month or $39.99 a year, with a 7-day free trial on the yearly plan for eligible new subscribers. Reading, editing saved entries and making keepsakes stay free.",
+      "Your first 4 entries are free. Premium is $4.99 a month or $39.99 a year, with a 1-week free trial on the yearly plan for eligible new subscribers, and includes one invited family member. Premium Family is $7.99 a month or $59.99 a year, for up to 5 family members.",
+    subscriptions: [
+      {
+        name: "Premium",
+        monthly: 4.99,
+        yearly: 39.99,
+        description: "Auto-renewing subscription for unlimited entries, including one invited family member. The yearly plan has a 1-week free trial for eligible new subscribers.",
+      },
+      {
+        name: "Premium Family",
+        monthly: 7.99,
+        yearly: 59.99,
+        description: "Auto-renewing subscription for unlimited entries, for up to 5 family members.",
+      },
+    ],
     ownedByOrg: true,
     hasOwnPage: true,
-    metaTitle: "Every Little Day: Daily Journal App for Parents",
+    metaTitle: "Dear Kiddo: Parent Journal App & Baby Book for iPhone",
     metaDescription:
-      "Every Little Day is a daily journal for parents: a photo and a few lines for each child, shared with a co-parent, printed as a book and a look-back calendar.",
+      "Dear Kiddo is a private parent journal for iPhone and iPad: a photo and a few lines a day for each child, shared with family and made into keepsake books.",
     faq: [
       {
-        question: "What should I write in a daily journal about my child?",
+        question: "How does a parent journal work?",
         answer:
-          "Every Little Day gives you five short prompts so a day takes a few minutes: a reflection on the day, the big moment, something that happened, what was hard, and an affirmation you said to your child. You can add one photo. Write as much or as little as you like; every prompt is optional except that an entry needs something in it.",
+          "A parent journal works by giving you a few minutes each day to write down your child's day, so the small moments are not forgotten. In Dear Kiddo each child gets one entry a day with five short prompts: a reflection, the big moment, something that happened, what was hard, and an affirmation you said to them, plus one photo. Every prompt is optional, so a day can be a single line. Over the months it becomes a kids memory journal you can look back on, whether it starts as a baby journal or a toddler journal.",
       },
       {
-        question: "Can both parents keep the same journal for a child?",
+        question: "Can grandparents add memories?",
         answer:
-          "Yes. Invite your co-parent from the child's profile with a one-time code that works for 7 days. Each parent writes their own entries, and each parent decides whether their own entries are shared with the other. Only the parent who wrote an entry can change whether it is shared.",
+          "Yes. Grandparents, a partner or anyone else you invite can add their own entries to your child's family journal. The parent who added the child sends an invite code from the child's profile; each code works once and for 7 days. Each person controls whether their own entries are shared, and only they can change it. Premium includes one invited family member, and Premium Family includes up to 5.",
       },
       {
-        question: "Can I turn my journal into a printed book?",
+        question: "Is my child's journal private?",
         answer:
-          "Yes. Every Little Day makes a print-ready PDF book of a month or a whole year, with one day per page, its photo and your words. You can print it at home or at any print shop. A printable 12-month look-back calendar of the year's moments is included too.",
+          "Yes. Your journal is private to your account: family members see your entries only while you share them, nothing is posted anywhere automatically, and share cards are only shared after you approve them. Dear Kiddo has no ads, and J&H Technology never sells your data or uses it for advertising. You can delete any entry, any child or all of your journal data from the app. See the [privacy policy](https://www.jandhtechnology.com/privacy#childrens-privacy).",
+      },
+      {
+        question: "Can I print a baby book?",
+        answer:
+          "Yes, Dear Kiddo makes print-ready keepsake books on your phone: a PDF of a month or a whole year, one day per page with its photo and your words, which you can print at home or at any print shop. A printable 12-month look-back calendar is included too. Ordering printed books from inside the app is coming soon.",
+      },
+      {
+        question: "Does it work offline?",
+        answer:
+          "Yes. You can write entries without a connection, and Dear Kiddo syncs them when you are back online.",
       },
       {
         question: "Can I journal for more than one child?",
         answer:
-          "Yes, for as many children as you have. Each child has their own journal and colour: blue or soft pink, chosen when you add them. With one child the whole app takes on that child's colour; with several, the app uses a neutral family colour and switches to each child's colour inside their journal.",
-      },
-      {
-        question: "How many free entries do I get?",
-        answer:
-          "Your first 4 entries are free. When you start a fifth, you can choose Premium for unlimited entries: $4.99 a month or $39.99 a year, with a 7-day free trial on the yearly plan for eligible new subscribers. Each parent has their own free entries, and Premium can be shared with your family through Apple Family Sharing.",
-      },
-      {
-        question: "Is my child's information private?",
-        answer:
-          "Your journal is private to your account. A co-parent sees your entries only while you share them, share cards are only shared after you approve them, and J&H Technology never sells your data or uses it for advertising. You can delete any entry, any child or all of your journal data from the app. See the [privacy policy](https://www.jandhtechnology.com/privacy#childrens-privacy).",
+          "Yes. Each of your children has their own parenting journal, and every child can have one entry a day.",
       },
     ],
   },

@@ -70,6 +70,32 @@ function repairRadarOffers(app: PortfolioApp): JsonLdNode[] {
   );
 }
 
+function subscriptionOffers(app: PortfolioApp): JsonLdNode[] {
+  const url = appStoreUrl(app) ?? pageUrl(app);
+  return (app.subscriptions ?? []).flatMap((plan) =>
+    (
+      [
+        ["Monthly", plan.monthly, "MON"],
+        ["Annual", plan.yearly, "ANN"],
+      ] as const
+    ).map(([period, price, unitCode]) => ({
+      "@type": "Offer",
+      name: `${app.name} ${plan.name} ${period} (in-app subscription)`,
+      description: plan.description,
+      price: price.toFixed(2),
+      priceCurrency: "USD",
+      category: "subscription",
+      url,
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: price.toFixed(2),
+        priceCurrency: "USD",
+        referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode },
+      },
+    })),
+  );
+}
+
 export function mobileAppJsonLd(app: PortfolioApp): JsonLdNode {
   const sameAs = sameAsUrls(app);
   const installUrl = appStoreUrl(app) ?? playUrl(app);
@@ -89,7 +115,7 @@ export function mobileAppJsonLd(app: PortfolioApp): JsonLdNode {
     inLanguage: "en",
     ...(installUrl ? { installUrl } : {}),
     sameAs,
-    offers: app.slug === "repairradar" ? [freeOffer(app), ...repairRadarOffers(app)] : [freeOffer(app)],
+    offers: [freeOffer(app), ...(app.slug === "repairradar" ? repairRadarOffers(app) : subscriptionOffers(app))],
     publisher: { "@id": ORG_ID },
     ...(app.creator ? { creator: { "@type": "Organization", name: app.creator.name, url: app.creator.url } } : {}),
   };

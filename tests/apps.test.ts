@@ -17,6 +17,9 @@ import { appListJsonLd, articleJsonLd, mobileAppJsonLd, organizationJsonLd } fro
 import { COMPANY_PITCH, portfolioLlmsFull, portfolioLlmsSection } from "../lib/apps-llms";
 import { GUIDES, PLANS, REPAIRRADAR_FAQ, formatPrice, getGuide, guidePath, yearlySavingsPercent } from "../lib/repairradar";
 import { ORG_ID, serializeJsonLd } from "../lib/slang-jsonld";
+import nextConfig from "../next.config";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 
 const SITE = "https://www.jandhtechnology.com";
 const PUBLIC_PLAY = ["com.nannydaily.app", "app.boldmen.boldp1", "com.jarrodhale.coffeetasting", "com.cravecrush.app", "com.couplescheckin.app"];
@@ -257,31 +260,97 @@ test("llms sections list every app, guide and official link", () => {
   assert.ok(!/aggregateRating|stars|downloads|award/i.test(full));
 });
 
-test("coming soon: Every Little Day has no store links, says it is coming soon, and keeps its own FAQ", () => {
-  const eld = getApp("every-little-day");
-  assert.equal(eld.iosStatus, "coming-soon");
-  assert.equal(appStoreUrl(eld), undefined);
-  assert.equal(playUrl(eld), undefined);
-  assert.deepEqual(sameAsUrls(eld), []);
-  assert.equal(platformSummary(eld), "iPhone and iPad (coming soon)");
-  assert.equal(operatingSystems(eld), "iOS (coming soon)");
-  const faq = appFaq(eld);
-  const where = faq.find((f) => f.question === "Which devices does Every Little Day work on?");
-  assert.equal(where?.answer, "Every Little Day is coming soon to iPhone and iPad; it is not on the App Store yet.");
-  assert.ok(faq.some((f) => f.question === "Can both parents keep the same journal for a child?"));
-  assert.equal(faq.length, 4 + (eld.faq?.length ?? 0));
+test("coming soon: Dear Kiddo has no store links, says it is coming soon, and keeps its own FAQ", () => {
+  const dk = getApp("dear-kiddo");
+  assert.equal(dk.name, "Dear Kiddo");
+  assert.equal(dk.storeName, "Dear Kiddo: Parent Journal");
+  assert.equal(dk.path, "/dear-kiddo");
+  assert.equal(dk.appStoreId, "6850465858");
+  assert.equal(dk.iosStatus, "coming-soon");
+  assert.equal(appStoreUrl(dk), undefined);
+  assert.equal(playUrl(dk), undefined);
+  assert.deepEqual(sameAsUrls(dk), []);
+  assert.equal(platformSummary(dk), "iPhone and iPad (coming soon)");
+  assert.equal(operatingSystems(dk), "iOS (coming soon)");
+  const faq = appFaq(dk);
+  const where = faq.find((f) => f.question === "Which devices does Dear Kiddo work on?");
+  assert.equal(where?.answer, "Dear Kiddo is coming soon to iPhone and iPad; it is not on the App Store yet.");
+  assert.ok(faq.some((f) => f.question === "Can grandparents add memories?"));
+  assert.equal(faq.length, 4 + (dk.faq?.length ?? 0));
   assert.equal(new Set(faq.map((f) => f.question)).size, faq.length);
-  const n = roundTrip(mobileAppJsonLd(eld));
+  const n = roundTrip(mobileAppJsonLd(dk));
   assert.equal(n.installUrl, undefined);
-  assert.equal((n.offers as Node[])[0].url, `${SITE}/every-little-day`);
-  assert.equal(officialLinks(eld).find((l) => l.kind === "privacy")?.url, `${SITE}/privacy`);
+  const offers = n.offers as Node[];
+  assert.equal(offers[0].url, `${SITE}/dear-kiddo`);
+  assert.deepEqual(
+    offers.map((o) => [o.name, o.price, o.priceCurrency]),
+    [
+      ["Free download", "0", "USD"],
+      ["Dear Kiddo Premium Monthly (in-app subscription)", "4.99", "USD"],
+      ["Dear Kiddo Premium Annual (in-app subscription)", "39.99", "USD"],
+      ["Dear Kiddo Premium Family Monthly (in-app subscription)", "7.99", "USD"],
+      ["Dear Kiddo Premium Family Annual (in-app subscription)", "59.99", "USD"],
+    ],
+  );
+  assert.equal(n.operatingSystem, "iOS (coming soon)");
+  assert.equal(n.applicationCategory, "LifestyleApplication");
+  assert.ok(!/aggregateRating|review/i.test(JSON.stringify(n)));
+  assert.equal(officialLinks(dk).find((l) => l.kind === "privacy")?.url, `${SITE}/privacy`);
 });
 
-test("prices on the Every Little Day page match the subscription products", () => {
-  const eld = getApp("every-little-day");
-  for (const text of [eld.summary, eld.pricing, ...(eld.faq ?? []).map((f) => f.answer)]) {
-    for (const price of text.match(/\$\d+\.\d{2}/g) ?? []) assert.ok(["$4.99", "$39.99"].includes(price), price);
+test("prices on the Dear Kiddo page match the subscription products, with no wording the app can't back", () => {
+  const dk = getApp("dear-kiddo");
+  const texts = [dk.summary, dk.pricing, dk.metaDescription, ...dk.features.flatMap((f) => f.items), ...(dk.faq ?? []).flatMap((f) => [f.question, f.answer])];
+  for (const text of texts) {
+    for (const price of text.match(/\$\d+\.\d{2}/g) ?? []) assert.ok(["$4.99", "$39.99", "$7.99", "$59.99"].includes(price), price);
+    assert.doesNotMatch(text, /co-parent|health|medical|stars?\b|rating|review/i, text);
   }
-  assert.match(eld.pricing, /first 4 entries are free/);
-  assert.match(eld.pricing, /7-day free trial on the yearly plan/);
+  assert.match(dk.pricing, /first 4 entries are free/);
+  assert.match(dk.pricing, /Premium is \$4\.99 a month or \$39\.99 a year/);
+  assert.match(dk.pricing, /1-week free trial on the yearly plan/);
+  assert.match(dk.pricing, /one invited family member/);
+  assert.match(dk.pricing, /Premium Family is \$7\.99 a month or \$59\.99 a year/);
+  assert.match(dk.pricing, /up to 5 family members/);
+  assert.match(dk.summary, /no ads/i);
+  const print = dk.faq?.find((f) => f.question === "Can I print a baby book?")?.answer ?? "";
+  assert.match(print, /^Yes, Dear Kiddo makes print-ready/);
+  assert.match(print, /Ordering printed books from inside the app is coming soon\./);
+  for (const q of ["How does a parent journal work?", "Can grandparents add memories?", "Is my child's journal private?", "Does it work offline?"]) {
+    assert.ok(dk.faq?.some((f) => f.question === q), q);
+  }
+  for (const phrase of ["parent journal", "parenting journal", "baby book", "kids memory journal", "family journal", "toddler journal", "keepsake book"]) {
+    assert.ok(texts.some((t) => t.toLowerCase().includes(phrase)), phrase);
+  }
+  assert.ok(dk.metaTitle.length <= 60 && dk.metaDescription.length <= 155);
+  assert.match(dk.summary, /offline/i);
+});
+
+test("the old Every Little Day URL redirects permanently to /dear-kiddo", async () => {
+  const redirects = await nextConfig.redirects!();
+  const r = redirects.find((x) => x.source === "/every-little-day/:path*");
+  assert.deepEqual(r && { destination: r.destination, permanent: "permanent" in r && r.permanent }, {
+    destination: "/dear-kiddo/:path*",
+    permanent: true,
+  });
+  assert.ok(!existsSync("app/every-little-day"));
+  assert.ok(existsSync("public/apps/dear-kiddo.png") && !existsSync("public/apps/every-little-day.png"));
+});
+
+test("the /dear-kiddo route renders the Dear Kiddo page and OG image", () => {
+  assert.match(readFileSync("app/dear-kiddo/page.tsx", "utf8"), /appPageMetadata\("dear-kiddo"\)[\s\S]*<AppPageView slug="dear-kiddo" \/>/);
+  const og = readFileSync("app/dear-kiddo/opengraph-image.tsx", "utf8");
+  assert.match(og, /appOgImage\("dear-kiddo"\)/);
+  assert.match(og, /alt = "Dear Kiddo:/);
+  assert.ok(getApp("dear-kiddo").metaTitle.startsWith("Dear Kiddo"));
+  assert.ok(PAGE_APPS.some((a) => a.path === "/dear-kiddo"));
+  assert.match(readFileSync("app/sitemap.ts", "utf8"), /a\.factsCheckedAt \?\? FACTS_CHECKED_AT/);
+});
+
+test("the old name Every Little Day is gone from app/ and lib/ (the tagline 'Remember every little day.' may stay)", () => {
+  const files = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]));
+  for (const f of [...files("app"), ...files("lib")].filter((f) => /\.(tsx?|txt|md|json)$/.test(f))) {
+    const text = readFileSync(f, "utf8").replaceAll("Remember every little day.", "");
+    assert.doesNotMatch(text, /every little day|every-little-day|everylittleday/i, f);
+  }
 });
