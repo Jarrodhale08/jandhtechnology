@@ -60,15 +60,16 @@ export const APPS: PortfolioApp[] = [
     applicationCategory: "LifestyleApplication",
     appStoreId: "6759541528",
     iosStatus: "live",
-    androidStatus: "coming-soon",
-    platforms: ["iPhone", "iPad"],
+    playPackage: "com.repairradar.app",
+    androidStatus: "live",
+    platforms: ["iPhone", "iPad", "Android"],
     contentRating: "4+",
     privacyUrl: site("/privacy"),
     termsUrl: site("/terms"),
     supportUrl: site("/support"),
     deleteAccountUrl: site("/repairradar/delete-account"),
     summary:
-      "RepairRadar is a home maintenance app for iPhone and iPad from J&H Technology LLC. It keeps a log of every home repair with its cost, photos, status and due date, runs recurring maintenance schedules with reminders, tracks warranty expiry dates, stores receipts and manuals with the repair they belong to, and exports PDF or CSV reports for insurance, a contractor or a sale. It is free for up to 10 repairs with 2 photos per repair. Premium ($6.99/month or $69.99/year), Pro ($12.99/month or $129.99/year) and Property Manager ($19.99/month or $199.99/year) unlock more, with a 7-day free trial for eligible new subscribers. An Android version is coming soon.",
+      "RepairRadar is a home maintenance app for iPhone, iPad and Android from J&H Technology LLC. It keeps a log of every home repair with its cost, photos, status and due date, runs recurring maintenance schedules with reminders, tracks warranty expiry dates, stores receipts and manuals with the repair they belong to, and exports PDF or CSV reports for insurance, a contractor or a sale. It is free for up to 10 repairs with 2 photos per repair. Premium ($6.99/month or $69.99/year), Pro ($12.99/month or $129.99/year) and Property Manager ($19.99/month or $199.99/year) unlock more, with a 7-day free trial for eligible new subscribers.",
     features: [
       {
         heading: "Track every repair",
@@ -119,7 +120,7 @@ export const APPS: PortfolioApp[] = [
         items: [
           "Describe a problem and get step-by-step guidance, parts ideas and cost estimates",
           "Runs on your device with Apple Intelligence, so your questions stay private",
-          "Requires iPhone 15 Pro or later with iOS 26 or later",
+          "iPhone only: requires iPhone 15 Pro or later with iOS 26 or later",
         ],
       },
     ],
@@ -129,7 +130,7 @@ export const APPS: PortfolioApp[] = [
     hasOwnPage: true,
     metaTitle: "RepairRadar: Home Repair Log & Maintenance App",
     metaDescription:
-      "RepairRadar logs home repairs, costs, warranties and maintenance reminders on iPhone and iPad. Free for 10 repairs; plans from $6.99/month with a 7-day trial.",
+      "RepairRadar logs home repairs, costs, warranties and upkeep reminders on iPhone, iPad and Android. Free for 10 repairs; plans from $6.99/month, 7-day trial.",
   },
   {
     slug: "nannylog",
@@ -196,8 +197,9 @@ export const APPS: PortfolioApp[] = [
     applicationCategory: "LifestyleApplication",
     appStoreId: "6757171359",
     iosStatus: "live",
-    androidStatus: "coming-soon",
-    platforms: ["iPhone", "iPad"],
+    playPackage: "com.mealpreppro.app",
+    androidStatus: "live",
+    platforms: ["iPhone", "iPad", "Android"],
     contentRating: "12+",
     website: { url: "https://weeklymealprep.food", label: "weeklymealprep.food" },
     privacyUrl: "https://weeklymealprep.food/privacy",
@@ -205,7 +207,7 @@ export const APPS: PortfolioApp[] = [
     supportUrl: "https://weeklymealprep.food/support",
     deleteAccountUrl: "https://weeklymealprep.food/delete-account",
     summary:
-      "Meal Prep: Weekly Meal Planner (MealPrepPro on its website) is an iPhone and iPad app from J&H Technology LLC for planning a week of meals and shopping from one list. It has breakfast, lunch, dinner and snack slots for every day, 1,000+ recipes with calories and macros, 22 dietary filters, a shopping list built from the plan, and family sharing with an invite code. Plans, the shopping list and 300+ built-in recipes work offline. It is free to download; Premium, a monthly or annual subscription, adds every recipe and filter, a meal plan generator, a nutrition dashboard, a pantry tracker and, in the US, Walmart ordering. An Android version is coming soon.",
+      "Meal Prep: Weekly Meal Planner (MealPrepPro on its website) is an iPhone, iPad and Android app from J&H Technology LLC for planning a week of meals and shopping from one list. It has breakfast, lunch, dinner and snack slots for every day, 1,000+ recipes with calories and macros, 22 dietary filters, a shopping list built from the plan, and family sharing with an invite code. Plans, the shopping list and 300+ built-in recipes work offline. It is free to download; Premium, a monthly or annual subscription, adds every recipe and filter, a meal plan generator, a nutrition dashboard, a pantry tracker and, in the US, Walmart ordering.",
     features: [
       {
         heading: "Weekly meal planner",
@@ -237,7 +239,7 @@ export const APPS: PortfolioApp[] = [
     hasOwnPage: true,
     metaTitle: "Meal Prep: Weekly Meal Planner App for iPhone",
     metaDescription:
-      "Meal Prep: Weekly Meal Planner plans your week, with 1,000+ recipes with macros, 22 dietary filters and a shopping list built from your plan on iPhone and iPad.",
+      "Meal Prep plans your week: 1,000+ recipes with macros, 22 dietary filters and a shopping list built from your plan, on iPhone, iPad and Android.",
   },
   {
     slug: "craving-crush",

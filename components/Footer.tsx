@@ -72,6 +72,9 @@ export default function Footer() {
         <p className="mt-8 pt-8 border-t border-white/[0.06] text-center text-sm text-[#a4a4ae]">
           Copyright &copy; {new Date().getFullYear()} J&H Technology LLC — All Rights Reserved
         </p>
+        <p className="mt-3 text-center text-xs text-[#a4a4ae]">
+          Google Play and the Google Play logo are trademarks of Google LLC. App Store is a service mark of Apple Inc.
+        </p>
       </div>
     </footer>
   );

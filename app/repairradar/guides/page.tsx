@@ -77,7 +77,7 @@ export default function GuidesPage() {
           Keep the records in RepairRadar
         </h2>
         <p className="text-[#d4d4dc] leading-relaxed mb-6 max-w-2xl">
-          Log repairs with costs and photos, schedule maintenance reminders and track warranties on iPhone and iPad.{" "}
+          Log repairs with costs and photos, schedule maintenance reminders and track warranties on iPhone, iPad and Android.{" "}
           <Link href="/repairradar" className={LINK}>
             Learn about RepairRadar
           </Link>
