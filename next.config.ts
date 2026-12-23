@@ -40,7 +40,8 @@ const nextConfig: NextConfig = {
       // CareShift was renamed HelperBoard; installed builds and sent emails still link to the old pages.
       { source: "/careshift/:path*", destination: "/helperboard/:path*", permanent: true },
       // Every Little Day was renamed Dear Kiddo before launch; shared links still use the old page.
-      { source: "/every-little-day/:path*", destination: "/dear-kiddo/:path*", permanent: true },
+      { source: "/every-little-day", destination: "/dear-kiddo", permanent: true },
+      { source: "/every-little-day/:path+", destination: "/dear-kiddo/:path+", permanent: true },
     ];
   },
   async rewrites() {

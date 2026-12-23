@@ -327,11 +327,14 @@ test("prices on the Dear Kiddo page match the subscription products, with no wor
 
 test("the old Every Little Day URL redirects permanently to /dear-kiddo", async () => {
   const redirects = await nextConfig.redirects!();
-  const r = redirects.find((x) => x.source === "/every-little-day/:path*");
-  assert.deepEqual(r && { destination: r.destination, permanent: "permanent" in r && r.permanent }, {
-    destination: "/dear-kiddo/:path*",
-    permanent: true,
-  });
+  const pick = (source: string) => {
+    const r = redirects.find((x) => x.source === source);
+    return r && { destination: r.destination, permanent: "permanent" in r && r.permanent };
+  };
+  // A single rule with :path* sends the bare URL to "/dear-kiddo/" on Vercel, adding a second hop.
+  assert.deepEqual(pick("/every-little-day"), { destination: "/dear-kiddo", permanent: true });
+  assert.deepEqual(pick("/every-little-day/:path+"), { destination: "/dear-kiddo/:path+", permanent: true });
+  assert.equal(pick("/every-little-day/:path*"), undefined);
   assert.ok(!existsSync("app/every-little-day"));
   assert.ok(existsSync("public/apps/dear-kiddo.png") && !existsSync("public/apps/every-little-day.png"));
 });
