@@ -323,7 +323,8 @@ test("prices on the Dear Kiddo page match the subscription products, with no wor
   assert.match(dk.summary, /no ads/i);
   const print = dk.faq?.find((f) => f.question === "Can I print a baby book?")?.answer ?? "";
   assert.match(print, /^Yes, Dear Kiddo makes print-ready/);
-  assert.match(print, /Ordering printed books from inside the app is coming soon\./);
+  // The app makes PDFs only: the page must not promise printing it can't do (App Review 2.3).
+  assert.doesNotMatch(print, /order(ing)?\b.*print|coming soon|one day per page/i);
   for (const q of ["How does a parent journal work?", "Can grandparents add memories?", "Is my child's journal private?", "Does it work offline?"]) {
     assert.ok(dk.faq?.some((f) => f.question === q), q);
   }
